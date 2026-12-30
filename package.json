@@ -1,7 +1,7 @@
 {
   "name": "sheet-to-json",
   "version": "1.2.0",
-  "description": "A streaming library that converts Excel (.xlsx) and CSV files into JSON objects — row by row, sheet by sheet. It streams the file and emits each row as a plain JavaScript object via events, so it can handle large files without loading everything into memory. It also ships with a CLI for quick conversions from the terminal.",
+  "description": "A streaming library that converts Excel (.xlsx, .xls) and CSV files into JSON objects — row by row, sheet by sheet. It streams the file and emits each row as a plain JavaScript object via events, so it can handle large files without loading everything into memory. It also ships with a CLI for quick conversions from the terminal.",
   "main": "dist/index.js",
   "module": "dist/index.mjs",
   "types": "dist/index.d.ts",
@@ -28,6 +28,7 @@
     "excel",
     "csv",
     "xlsx",
+    "xls",
     "json",
     "excel-to-json",
     "csv-to-json",
@@ -62,17 +63,23 @@
   "devDependencies": {
     "@rollup/plugin-typescript": "12.3.0",
     "@types/node": "25.3.5",
+    "@types/yauzl": "3.4.0",
+    "@types/yazl": "3.3.1",
     "prettier": "3.8.1",
     "rollup": "4.59.0",
     "rollup-plugin-dts": "6.3.0",
-    "tslib": "2.8.1",
-    "tsx": "4.21.0",
-    "typescript": "5.9.3"
+    "tslib": "2.9.1",
+    "tsx": "4.23.18",
+    "typescript": "5.9.3",
+    "yazl": "3.3.1"
   },
   "dependencies": {
-    "exceljs": "4.4.0"
+    "@e965/xlsx": "0.20.3",
+    "csv-parse": "7.0.3",
+    "sax": "2.0.1",
+    "yauzl": "3.4.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.2"
   }
 }

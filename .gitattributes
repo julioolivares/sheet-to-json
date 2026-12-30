@@ -1,0 +1,2 @@
+# The tests check these files byte by byte, so Git must not change their line breaks
+tests/fixtures/files/** -text

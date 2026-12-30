@@ -8,7 +8,7 @@ const watch = {
     include: 'src/**/*.ts'
 }
 const plugins = [typescript()]
-const external = ['exceljs', 'node:events', 'node:stream', 'node:fs', 'node:path', 'node:fs/promises', 'node:readline', 'node:path', 'node:url']
+const external = ['yauzl', 'sax', 'csv-parse', '@e965/xlsx', '@e965/xlsx/dist/cpexcel', 'node:events', 'node:stream', 'node:fs', 'node:path', 'node:fs/promises', 'node:url', 'node:zlib']
 
 const onwarn = (warning, warn) => {
 

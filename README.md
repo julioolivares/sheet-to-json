@@ -1,6 +1,6 @@
 # sheet-to-json
 
-A streaming library that converts Excel (.xlsx) and CSV files into JSON objects — row by row, sheet by sheet. It streams the file and emits each row as a plain JavaScript object via events, so it can handle large files without loading everything into memory. It also ships with a CLI for quick conversions from the terminal.
+A streaming library that converts Excel (.xlsx, .xls) and CSV files into JSON objects — row by row, sheet by sheet. It streams the file and emits each row as a plain JavaScript object via events, so it can handle large files without loading everything into memory. It also ships with a CLI for quick conversions from the terminal.
 
 ## Table of Contents
 
@@ -30,7 +30,7 @@ pnpm add -g sheet-to-json
 
 After a global install, the `sheet-to-json` command is available everywhere in your terminal.
 
-> **Requires Node.js 18 or later.**
+> **Requires Node.js 22.2 or later.**
 
 ---
 
@@ -48,10 +48,11 @@ Creates a streaming reader for the given file and returns a `SheetReader` instan
 
 | Parameter         | Type             | Default   | Description                                                                                                                                  |
 | ----------------- | ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path`            | `string`         | —         | **(required)** Path to a `.csv` or `.xlsx` file.                                                                                             |
+| `path`            | `string`         | —         | **(required)** Path to a `.csv`, `.xlsx` or `.xls` file.                                                                                            |
 | `encoding`        | `BufferEncoding` | `'utf-8'` | Character encoding (CSV only).                                                                                                               |
+| `delimiter`       | `string`         | `','`     | Character between the fields, such as `';'` or `'\t'` (CSV only).                                                                            |
 | `headers`         | `string[][]`     | —         | Custom header names. If omitted, the first row of each sheet is used as keys.                                                                |
-| `includeFirstRow` | `boolean`        | `false`   | When `true`, the first row is emitted as data instead of being used as headers.                                                              |
+| `includeFirstRow` | `boolean`        | `false`   | When `true`, the first row is also emitted as data. It is still used as keys, unless `headers` is given.                                     |
 | `maxRows`         | `number`         | —         | Stop reading after emitting this many data rows.                                                                                             |
 | `sheetName`       | `string`         | —         | Read only the sheet with this name (Excel only). If omitted, all sheets are read.                                                            |
 | `mappers`         | `Function[]`     | —         | Optional row transformers that reshape each emitted row. For CSV, the first mapper is used. For Excel, each mapper matches a sheet by index. |
@@ -68,6 +69,21 @@ Creates a streaming reader for the given file and returns a `SheetReader` instan
 | `'row'` event   | Fired for each row. Receives `{ row, sheetName, rowNumber }`.                               |
 | `'end'` event   | Fired when reading is complete.                                                             |
 | `'error'` event | Fired on any read error. Receives the `Error` object.                                       |
+
+### Values of the cells
+
+All the values of a CSV are strings. In an Excel file they depend on the cell:
+
+| Cell                      | Value                                                                                  |
+| ------------------------- | -------------------------------------------------------------------------------------- |
+| Text, number, true/false  | `string`, `number`, `boolean`                                                          |
+| Date                      | `number`: the serial number of Excel. Use `ExcelUtils.excelSerialToDate` to convert it |
+| Formula                   | `{ formula, result }`. In `.xlsx`, the cells that were filled down have `formula: ''`  |
+| Error                     | `{ error: '#N/A' }`                                                                    |
+| Text with several formats | `{ richText: [{ font, text }] }` (only `.xlsx`)                                        |
+| Empty                     | The key is not in the row                                                              |
+
+> `.xlsx` and `.csv` files are streamed. The `.xls` format cannot be streamed, so those files are loaded into memory. They have 65,536 rows per sheet at most.
 
 ### `ExcelUtils.excelSerialToDate(serial)`
 
@@ -99,8 +115,9 @@ sheet-to-json <file> [options]
 | ---- | ----------------- | ---------------------------------------------------------------------- |
 | `-p` | `--path`          | Path to the file. Can also be passed as the first positional argument. |
 | `-e` | `--encoding`      | File encoding (default: `utf-8`).                                      |
+| `-d` | `--delimiter`     | Character between the fields, such as `";"` or `"\t"` (CSV only).      |
 | `-h` | `--headers`       | Comma-separated list of header names (e.g. `"id,name,email"`).         |
-| `-i` | `--include-first` | Treat the first row as data, not headers.                              |
+| `-i` | `--include-first` | Include the first row as data. Without `-h`, it also gives the keys.   |
 | `-n` | `--number-rows`   | Maximum number of rows to read.                                        |
 | `-s` | `--sheet-name`    | Read only the sheet with this name (Excel only).                       |
 | `-o` | `--output`        | Write output to a `.json` file instead of stdout.                      |
@@ -118,6 +135,9 @@ sheet-to-json -p report.xlsx -o report.json
 
 # Use custom headers and include the first row as data
 sheet-to-json data.csv -h "id,name,email" -i
+
+# Read a CSV separated by semicolons
+sheet-to-json data.csv -d ";"
 
 # Read only the first 100 rows
 sheet-to-json data.csv -n 100

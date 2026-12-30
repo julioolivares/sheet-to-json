@@ -1,16 +1,25 @@
 import { EventEmitter } from 'node:events'
 import { ReadStream, createReadStream, existsSync } from 'node:fs'
 import path from 'node:path'
-import ExcelJs from 'exceljs'
 
+import { CellValue } from './cell.interface'
+import { readCsvRecords } from './csv'
 import { Events } from './Events.interface'
-import { createInterface } from 'node:readline'
+import { readExcelFile } from './excel'
 import { RowMapper } from './mapper.interface'
 
 const FILE_TYPES = {
   EXCEL: 'EXCEL',
   CSV: 'CSV',
 } as const
+
+/** A header can also be a formula or a text with several formats. */
+function getHeaderText(value: CellValue): string {
+  if (typeof value !== 'object') return String(value)
+  if ('richText' in value) return value.richText.map(({ text }) => text).join('')
+  if ('formula' in value) return getHeaderText(value.result ?? '')
+  return value.error
+}
 
 export class SheetReader extends EventEmitter {
   /**
@@ -26,6 +35,13 @@ export class SheetReader extends EventEmitter {
    * @property {BufferEncoding} encoding
    */
   private encoding: BufferEncoding = 'utf-8'
+
+  /**
+   * The character between the fields. This property is used only when the file type is CSV.
+   * @private
+   * @property {string} delimiter
+   */
+  private delimiter: string = ','
 
   /**
    * An optional array of strings representing the key names for the json object. This property is optional and if not provided, the rows will be emitted using the first row of the sheet as the keys for the json object. -- Is expected to be an array of arrays, where each inner array represents the headers for a specific sheet in the case of Excel files with multiple sheets.
@@ -83,6 +99,24 @@ export class SheetReader extends EventEmitter {
   private _resumeResolve: (() => void) | null = null
 
   /**
+   * Set by `destroy()`. Unlike a pause, it cannot be undone: no more rows are read.
+   * @private
+   */
+  private _destroyed = false
+
+  /**
+   * Whether the reader emitted `maxRows` rows. No more rows are read, but 'end' still waits for `resume()`, as at the end of the file.
+   * @private
+   */
+  private _limitReached = false
+
+  /**
+   * Whether the 'end' event was already emitted, because it is emitted only once.
+   * @private
+   */
+  private _ended = false
+
+  /**
    * An optional sheet name to filter which sheet is read in Excel files. If provided, only the sheet with this name will be emitted.
    * @private
    * @property {string | undefined} sheetName
@@ -112,143 +146,122 @@ export class SheetReader extends EventEmitter {
   }
 
   /**
-   * Reads a CSV file line by line using the readline module.
+   * Waits while the reader is paused. `destroy()` also ends the wait.
+   * @private
+   */
+  private async waitForResume(): Promise<void> {
+    while (this._paused && !this._destroyed) {
+      await new Promise<void>((resolve) => {
+        this._resumeResolve = resolve
+      })
+    }
+  }
+
+  /**
+   * Whether no more rows can be emitted, not even after `resume()`.
+   * @private
+   */
+  private isStopped(): boolean {
+    return this._destroyed || this._limitReached
+  }
+
+  /**
+   * Emits a 'row' event for each record of a CSV file.
    * @private
    */
   private async readCsv() {
-    const rl = createInterface({ input: this.reader!, crlfDelay: Infinity })
     const sheetName = this.getFileName()
+    const mapper = this.mappers?.[0]
 
     let rowNumber = 0
     let headers: string[] = []
-    let isHeaderSet = false
-    let mapper: RowMapper | undefined = this.mappers ? this.mappers[0] : undefined
 
-    for await (const line of rl) {
-      if (this._paused) {
-        await new Promise<void>((resolve) => {
-          this._resumeResolve = resolve
-        })
-      }
+    for await (const values of readCsvRecords(this.reader!, this.delimiter)) {
+      if (this._paused) await this.waitForResume()
+      if (this.isStopped()) return
       rowNumber++
-      const values = this.parseCsvLine(line)
 
-      if (!isHeaderSet) {
-        headers = this.getHeader(values as string[], 1)
-        isHeaderSet = true
+      if (rowNumber === 1) {
+        headers = this.getHeader(values, 1)
+        if (!this.includeFirstRow) continue
       }
 
-      if (rowNumber === 1 && !this.includeFirstRow) {
-        continue
-      }
-
-      this.emit('row', {
-        row: this.mapRow({ values, headers, isCsv: true, mapper }),
-        sheetName,
-        rowNumber,
-      })
-      this._emittedRows++
-
-      if (this.maxRows && this._emittedRows >= this.maxRows) {
-        this.destroy()
+      if (!this.emitRow({ row: this.mapRow({ values, headers, mapper }), sheetName, rowNumber })) {
         return
       }
     }
   }
 
   /**
-   * Parses a line from a CSV file into an array of fields.
-   * @param line
-   * @returns {string[]} An array of strings representing the fields in the CSV line.
-   */
-  private parseCsvLine(line: string): string[] {
-    return Array.from(line.matchAll(/(?<=^|,)("(?:[^"]|"")*"|[^,]*)/g), (match) => {
-      const field = match[1]
-      return field.startsWith('"') ? field.slice(1, -1).replace(/""/g, '"') : field
-    })
-  }
-
-  /**
-   * Reads an Excel file using the exceljs library. Emits a 'row' event for each row read from the sheet, providing the row data and the sheet name.
+   * Emits a 'row' event for each row of the worksheets of an Excel file.
    * @private
    *
    */
   private async readExcel() {
-    const workBook = new ExcelJs.stream.xlsx.WorkbookReader(this.path, {
-      hyperlinks: 'ignore',
-      styles: 'ignore',
-      sharedStrings: 'cache',
-      entries: 'ignore',
-    })
-
     let workBookNumber = 0
-    let mapper: RowMapper | undefined = undefined
-    for await (const worksheet of workBook) {
-      if (this.sheetName && (worksheet as unknown as { name: string }).name !== this.sheetName) continue
 
+    for await (const { name, rows } of readExcelFile(this.path, this.sheetName)) {
       workBookNumber++
 
-      mapper = this.mappers ? this.mappers[workBookNumber - 1] : undefined
-
+      const mapper = this.mappers?.[workBookNumber - 1]
       let headers: string[] = []
       let isHeaderSet = false
 
-      for await (const row of worksheet) {
-        if (this._paused) {
-          await new Promise<void>((resolve) => {
-            this._resumeResolve = resolve
-          })
-        }
+      for await (const group of rows) {
+        for (const { rowNumber, values } of group) {
+          if (this._paused) await this.waitForResume()
+          if (this.isStopped()) return
 
-        if (!isHeaderSet) {
-          headers = this.getHeader(row.values as string[], workBookNumber)
-          isHeaderSet = true
-        }
+          if (!isHeaderSet) {
+            headers = this.getHeader(values, workBookNumber)
+            isHeaderSet = true
+          }
 
-        if (row.number === 1 && !this.includeFirstRow) {
-          continue
-        }
+          if (rowNumber === 1 && !this.includeFirstRow) {
+            continue
+          }
 
-        this.emit('row', {
-          row: this.mapRow({ values: row.values as ExcelJs.CellValue[], headers, mapper }),
-          sheetName: row.worksheet.name,
-          rowNumber: row.number,
-        })
-        this._emittedRows++
-
-        if (this.maxRows && this._emittedRows >= this.maxRows) {
-          this.destroy()
-          return
+          const row = this.mapRow({ values, headers, mapper })
+          if (!this.emitRow({ row, sheetName: name, rowNumber })) return
         }
       }
     }
   }
 
   /**
+   * Emits a 'row' event and counts it for `maxRows`.
+   * @private
+   * @returns {boolean} `false` if the reader has to stop.
+   */
+  private emitRow(data: { row: object; sheetName: string; rowNumber: number }): boolean {
+    this.emit('row', data)
+    this._emittedRows++
+
+    if (this.maxRows && this._emittedRows >= this.maxRows) this._limitReached = true
+    return !this.isStopped()
+  }
+
+  /**
    * Maps the values of a row to the corresponding headers.
-   * @param values - The values of the row.
+   * @param values - The values of the row, one for each column. The empty cells of an Excel file are holes, so their keys are not in the result.
    * @param headers - The headers to map the values to.
    * @returns An object representing the mapped row.
    */
   private mapRow({
     values,
     headers,
-    isCsv,
     mapper,
   }: {
-    values: ExcelJs.CellValue[]
+    values: CellValue[]
     headers: string[]
-    isCsv?: boolean
     mapper?: RowMapper
   }) {
     const mappedRow = values.reduce(
       (acc, value, index) => {
-        if (!isCsv) acc[headers[index - 1] as string] = value
-        else acc[headers[index] as string] = value
-
+        acc[headers[index]] = value
         return acc
       },
-      {} as { [key: string]: ExcelJs.CellValue }
+      {} as { [key: string]: CellValue }
     )
 
     return mapper ? mapper(mappedRow) : mappedRow
@@ -260,9 +273,10 @@ export class SheetReader extends EventEmitter {
    * @param workBookNumber
    * @returns
    */
-  private getHeader(defaultHeaders: string[], workBookNumber: number): string[] {
+  private getHeader(defaultHeaders: CellValue[], workBookNumber: number): string[] {
     if (this.headers && this.headers[workBookNumber - 1]) return this.headers[workBookNumber - 1]
-    return Object.values(defaultHeaders)
+    // `map` keeps the holes, so each header stays in its column
+    return defaultHeaders.map(getHeaderText)
   }
 
   private getFileName(): string {
@@ -277,6 +291,7 @@ export class SheetReader extends EventEmitter {
    * @param {object} params - An object containing the options.
    * @param {string} params.path - The path to the Excel or CSV file to be read.
    * @param {BufferEncoding} [params.encoding='utf-8'] - The encoding of the file. Defaults to 'utf-8' -- Is used only when file is CSV.
+   * @param {string} [params.delimiter=','] - The character between the fields of a CSV file, such as ';' or '\t'. This parameter is optional and defaults to ','. It is used only when the file type is CSV.
    * @param {Array<Array<string>>} [params.headers] - An optional array of strings representing the key names for the json object. This property is optional and if not provided, the rows will be emitted using the first row of the sheet as the keys for the json object. -- Is expected to be an array of arrays, where each inner array represents the headers for a specific sheet in the case of Excel files with multiple sheets.
    * @param {boolean} [params.includeFirstRow=false] - A boolean indicating whether to include the first row of the sheet as part of the emitted data. If set to `true`, the first row will be included in the emitted data; if set to `false`, the first row will be treated as headers and will not be included in the emitted data. Defaults to `false`.
    * @param {number} [params.maxRows] - The maximum number of data rows to read. If set, the reader will stop after emitting this many rows.
@@ -286,6 +301,7 @@ export class SheetReader extends EventEmitter {
   constructor({
     path,
     encoding,
+    delimiter,
     headers,
     includeFirstRow,
     maxRows,
@@ -294,6 +310,7 @@ export class SheetReader extends EventEmitter {
   }: {
     path: string
     encoding?: BufferEncoding
+    delimiter?: string
     headers?: Array<Array<string>>
     includeFirstRow?: boolean
     maxRows?: number
@@ -303,8 +320,9 @@ export class SheetReader extends EventEmitter {
     super()
     this.path = path
     this.validateFilePath(path)
-    this.fileType = path.endsWith('.csv') ? 'CSV' : 'EXCEL'
+    this.fileType = /\.csv$/i.test(path) ? 'CSV' : 'EXCEL'
     this.encoding = encoding || this.encoding
+    this.delimiter = delimiter || this.delimiter
     this.headers = headers
     this.includeFirstRow = includeFirstRow || false
     this.maxRows = maxRows
@@ -313,9 +331,9 @@ export class SheetReader extends EventEmitter {
   }
 
   /**
-   * Adds listeners to the read stream for handling 'end' and 'error' events.
-   * @private
-   * @returns {Promise<this>} A promise that resolves when the listeners have been added.
+   * Starts reading the file. A listener for the 'row' event has to be registered before.
+   * @public
+   * @returns {SheetReader} The same reader.
    */
   public start(): SheetReader {
     try {
@@ -325,23 +343,19 @@ export class SheetReader extends EventEmitter {
         )
       }
 
-      if (this.fileType === 'EXCEL') {
-        // ExcelJS reads directly from this.path; no ReadStream needed
-        this.readExcel()
-          .then(() => this.emit('end'))
-          .catch((error) => this.emit('error', error))
-      } else {
+      if (this.fileType === 'CSV') {
         this.reader = createReadStream(this.path, { encoding: this.encoding })
-        this.readCsv().catch((error) => this.emit('error', error))
-
-        this.reader.on('end', () => {
-          this.emit('end')
-        })
-
-        this.reader.on('error', (error) => {
-          this.emit('error', error)
-        })
       }
+
+      const reading = this.fileType === 'CSV' ? this.readCsv() : this.readExcel()
+      reading
+        // The last row is still being processed if the reader is paused
+        .then(() => this.waitForResume())
+        .then(() => this.emitEnd())
+        .catch((error) => {
+          // Closing the file halfway is not an error for who asked for it
+          if (!this._destroyed) this.emit('error', error)
+        })
     } catch (error) {
       this.emit('error', error as Error)
     } finally {
@@ -394,9 +408,22 @@ export class SheetReader extends EventEmitter {
    */
   public destroy(): void {
     this.pause()
+    this._destroyed = true
     if (this.reader) {
       this.reader.destroy()
     }
+    // A paused reader has to wake up to close the file
+    this._resumeResolve?.()
+    this.emitEnd()
+  }
+
+  /**
+   * Emits the 'end' event, only the first time.
+   * @private
+   */
+  private emitEnd(): void {
+    if (this._ended) return
+    this._ended = true
     this.emit('end')
   }
 }
