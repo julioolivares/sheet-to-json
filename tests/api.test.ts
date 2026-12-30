@@ -187,7 +187,7 @@ describe('sheetToJson – XLSX', () => {
         assert.ok(rows.every(r => r.sheetName === 'Second sheet'))
     })
 
-    it('should use the mapper that matches the current xlsx sheet index', { skip: true }, async () => {
+    it('should use the mapper that matches the current xlsx sheet index', async () => {
         try {
             const multiSheetPath = path.join(FIXTURES, 'mapper-multi-sheet.xlsx')
 

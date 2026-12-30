@@ -1,20 +1,36 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
-import { execFile } from 'node:child_process'
+import { execFile, spawn } from 'node:child_process'
+import { once } from 'node:events'
 import { existsSync, unlinkSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
+import { fixture } from './helpers'
 
 const CLI = path.resolve('dist', 'cli.mjs')
 const CSV_PATH = path.resolve('tests', 'fixtures', 'sample.csv')
 const XLSX_PATH = path.resolve('resources', 'large_data_set.xlsx')
 
-function run(args: string[]): Promise<{ stdout: string; stderr: string; code: number | null }> {
+function run(args: string[], nodeOptions: string[] = []): Promise<{ stdout: string; stderr: string; code: number | null }> {
     return new Promise((resolve) => {
-        execFile('node', [CLI, ...args], { timeout: 30_000 }, (error, stdout, stderr) => {
+        execFile('node', [...nodeOptions, CLI, ...args], { timeout: 30_000 }, (error, stdout, stderr) => {
             resolve({ stdout, stderr, code: error?.code ? Number(error.code) : (error ? 1 : 0) })
         })
     })
+}
+
+/** Options for Node.js to run some code inside the CLI just after it reads a row, because a real signal is not exact. */
+function atRow(row: number, code: string): string[] {
+    const script = `
+        import { EventEmitter } from 'node:events'
+        const { emit } = EventEmitter.prototype
+        let rows = 0
+        EventEmitter.prototype.emit = function (event, ...args) {
+            const result = emit.call(this, event, ...args)
+            if (event === 'row' && ++rows === ${row}) { ${code} }
+            return result
+        }`
+    return ['--import', `data:text/javascript,${encodeURIComponent(script)}`]
 }
 
 // ─── CLI – help & version ───────────────────────────────────
@@ -142,6 +158,14 @@ describe('CLI – CSV stdout', () => {
         assert.equal(lines.length, 5)
     })
 
+    it('should use the delimiter of -d and --delimiter', async () => {
+        const file = path.resolve('tests', 'fixtures', 'semicolon.csv')
+        const semicolon = await run([file, '-d', ';'])
+        assert.deepEqual(JSON.parse(semicolon.stdout.split('\n')[0]), { id: '1', price: '9,50', 'a\tb': 'x\ty' })
+        const tab = await run([file, '--delimiter', '\\t'])
+        assert.deepEqual(JSON.parse(tab.stdout.split('\n')[0]), { 'id;price;a': '1;9,50;x', b: 'y' })
+    })
+
     it('should combine multiple flags', async () => {
         const { stdout, code } = await run([CSV_PATH, '-e', 'utf-8', '-h', 'x,y,z', '-i', '-n', '3'])
         assert.equal(code, 0)
@@ -243,5 +267,90 @@ describe('CLI – error handling', () => {
     it('should error on non-existent file', async () => {
         const { stderr, code } = await run(['/does/not/exist.csv'])
         assert.equal(code, 1)
+        assert.match(stderr, /^Error: File does not exist: .*\n$/)
+    })
+
+    it('should error when -h has no value', async () => {
+        for (const flag of ['-h', '--headers']) {
+            const { stderr, code } = await run([CSV_PATH, flag])
+            assert.equal(code, 1)
+            assert.match(stderr, /^Error: .*--headers.*\n$/)
+        }
+    })
+
+    it('should error when the folder of -o does not exist', async () => {
+        const { stdout, stderr, code } = await run([CSV_PATH, '-o', path.resolve('does', 'not', 'exist.json')])
+        assert.equal(code, 1)
+        assert.equal(stdout, '')
+        assert.match(stderr, /^Error: .*exist\.json.*\n$/)
+    })
+
+    it('should error when it cannot write to stdout', async () => {
+        const failure = "process.stdout.destroy(Object.assign(new Error('no space left'), { code: 'ENOSPC' }))"
+        const { stderr, code } = await run([CSV_PATH], atRow(1, failure))
+        assert.equal(code, 1)
+        assert.match(stderr, /^Error: no space left\n$/)
+    })
+})
+
+// ─── CLI – stop before the end ──────────────────────────────
+describe('CLI – stop before the end', () => {
+    const NUMBERS = fixture('csv/numbers.csv')
+    /** Its output does not fit in a pipe, so the CLI cannot finish before the test closes it. */
+    const BIG_CSV = path.resolve('resources', 'large_data_set.csv')
+    const OUTPUT = path.resolve('tests', 'fixtures', '_test_interrupted_output.json')
+
+    it('should write the rows read so far with Ctrl+C and -o', async () => {
+        // npx also sends the signal to the CLI, which gets it twice
+        const interrupt = "process.emit('SIGINT', 'SIGINT'); setImmediate(() => process.emit('SIGINT', 'SIGINT'))"
+        const { stdout, stderr, code } = await run([NUMBERS, '-o', OUTPUT], atRow(3, interrupt))
+        assert.equal(code, 0)
+        assert.equal(stderr, '')
+        assert.ok(stdout.includes('Written 3 rows'))
+        assert.deepEqual(JSON.parse(await readFile(OUTPUT, 'utf-8')), [{ n: '0' }, { n: '1' }, { n: '2' }])
+
+        unlinkSync(OUTPUT)
+    })
+
+    it('should stop with Ctrl+C without -o', async () => {
+        const { stdout, stderr, code } = await run([NUMBERS], atRow(3, "process.emit('SIGINT', 'SIGINT')"))
+        assert.equal(code, 0)
+        assert.equal(stderr, '')
+        assert.equal(stdout, '{"n":"0"}\n{"n":"1"}\n{"n":"2"}\n')
+    })
+
+    it('should stop without an error when the program that reads its output closes it', async () => {
+        const cli = spawn('node', [CLI, BIG_CSV], { stdio: ['ignore', 'pipe', 'pipe'] })
+        let stderr = ''
+        cli.stderr.on('data', (chunk) => (stderr += chunk))
+        const closed = once(cli, 'close')
+        await once(cli.stdout, 'data')
+        cli.stdout.destroy()
+        const [code] = await closed
+        assert.equal(stderr, '')
+        assert.equal(code, 0)
+    })
+})
+
+// ─── CLI – XLS ──────────────────────────────────────────────
+describe('CLI – XLS', () => {
+    it('should read an .xls file', async () => {
+        const { stdout, code } = await run([path.resolve('tests', 'fixtures', 'excel95.xls')])
+        assert.equal(code, 0)
+        const lines = stdout.trim().split('\n')
+        assert.deepEqual(JSON.parse(lines[0]), { id: 1, ñandú: 'José €5 ¿qué?', v: 1.5 })
+    })
+
+    it('should write the output file once with -n', async () => {
+        const OUTPUT = path.resolve('tests', 'fixtures', '_test_xls_output.json')
+        const { stdout } = await run([XLSX_PATH, '-n', '2', '-o', OUTPUT])
+        unlinkSync(OUTPUT)
+        assert.equal(stdout.split('Written').length - 1, 1)
+    })
+
+    it('should exit with an error for a damaged file', async () => {
+        const { stderr, code } = await run([path.resolve('tests', 'fixtures', 'password.xlsx')])
+        assert.equal(code, 1)
+        assert.ok(stderr.includes('password'))
     })
 })

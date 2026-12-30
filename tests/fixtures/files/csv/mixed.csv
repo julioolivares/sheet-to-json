@@ -1,0 +1,1101 @@
+text,number,long
+"ñandú €0","0",""
+"漢字 😀1","-2","漢字 😀"
+" spaces 2","0.30000000000000004"," spaces  spaces "
+"0073","1.3333333333333333","007007007"
+"1e54","617283945061725","1e51e51e51e5"
+"a ""b"", c;d5","9e-10","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 26","-3758096391","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>7","800000000000000000000","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+18","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'9","-10","'''''''''"
+"ñandú €10","1.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀11","4","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 12","1604938257160485"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"00713","2.0999999999999998e-9","007007007007007007007007007007007007007"
+"1e514","-8053063695","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d15","1.6e+21","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 216","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>17","-18","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+118","1.9000000000000001","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'19","6.666666666666666","'''''''''''''''''''"
+"ñandú €20","2592592569259245",""
+"漢字 😀21","3.2999999999999998e-9","漢字 😀"
+" spaces 22","-12348030999"," spaces  spaces "
+"00723","2.4e+21","007007007"
+"1e524","0","1e51e51e51e5"
+"a ""b"", c;d25","-26","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 226","2.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>27","9.333333333333332","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+128","3580246881358005","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'29","4.5e-9","'''''''''"
+"ñandú €30","-16642998303","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀31","3.2e+21","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 32","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"00733","-34","007007007007007007007007007007007007007"
+"1e534","3.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d35","12","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 236","4567901193456765","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>37","5.7e-9","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+138","-20937965607","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'39","4e+21","'''''''''''''''''''"
+"ñandú €40","0",""
+"漢字 😀41","-42","漢字 😀"
+" spaces 42","4.3"," spaces  spaces "
+"00743","14.666666666666666","007007007"
+"1e544","5555555505555525","1e51e51e51e5"
+"a ""b"", c;d45","6.9e-9","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 246","-25232932911","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>47","4.8e+21","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+148","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'49","-50","'''''''''"
+"ñandú €50","5.1000000000000005","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀51","17.333333333333332","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 52","6543209817654285"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"00753","8.1e-9","007007007007007007007007007007007007007"
+"1e554","-29527900215","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d55","5.6e+21","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 256","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>57","-58","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+158","5.9","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'59","20","'''''''''''''''''''"
+"ñandú €60","7530864129753045",""
+"漢字 😀61","9.3e-9","漢字 😀"
+" spaces 62","-33822867519"," spaces  spaces "
+"00763","6.4e+21","007007007"
+"1e564","0","1e51e51e51e5"
+"a ""b"", c;d65","-66","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 266","6.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>67","22.666666666666664","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+168","8518518441851805","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'69","1.05e-8","'''''''''"
+"ñandú €70","-38117834823","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀71","7.2e+21","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 72","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"00773","-74","007007007007007007007007007007007007007"
+"1e574","7.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d75","25.333333333333332","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 276","9506172753950564","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>77","1.17e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+178","-42412802127","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'79","8e+21","'''''''''''''''''''"
+"ñandú €80","0",""
+"漢字 😀81","-82","漢字 😀"
+" spaces 82","8.3"," spaces  spaces "
+"00783","28","007007007"
+"1e584","10493827066049324","1e51e51e51e5"
+"a ""b"", c;d85","1.29e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 286","-46707769431","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>87","8.8e+21","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+188","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'89","-90","'''''''''"
+"ñandú €90","9.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀91","30.666666666666664","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 92","11481481378148084"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"00793","1.41e-8","007007007007007007007007007007007007007"
+"1e594","-51002736735","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d95","9.6e+21","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 296","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>97","-98","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+198","9.9","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'99","33.33333333333333","'''''''''''''''''''"
+"ñandú €100","12469135690246844",""
+"漢字 😀101","1.53e-8","漢字 😀"
+" spaces 102","-55297704039"," spaces  spaces "
+"007103","1.04e+22","007007007"
+"1e5104","0","1e51e51e51e5"
+"a ""b"", c;d105","-106","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2106","10.700000000000001","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>107","36","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1108","13456790002345604","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'109","1.65e-8","'''''''''"
+"ñandú €110","-59592671343","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀111","1.12e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 112","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007113","-114","007007007007007007007007007007007007007"
+"1e5114","11.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d115","38.666666666666664","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2116","14444444314444364","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>117","1.77e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1118","-63887638647","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'119","1.2e+22","'''''''''''''''''''"
+"ñandú €120","0",""
+"漢字 😀121","-122","漢字 😀"
+" spaces 122","12.3"," spaces  spaces "
+"007123","41.33333333333333","007007007"
+"1e5124","15432098626543124","1e51e51e51e5"
+"a ""b"", c;d125","1.89e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2126","-68182605951","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>127","1.28e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1128","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'129","-130","'''''''''"
+"ñandú €130","13.100000000000001","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀131","44","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 132","16419752938641884"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007133","2.01e-8","007007007007007007007007007007007007007"
+"1e5134","-72477573255","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d135","1.36e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2136","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>137","-138","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1138","13.9","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'139","46.666666666666664","'''''''''''''''''''"
+"ñandú €140","17407407250740644",""
+"漢字 😀141","2.13e-8","漢字 😀"
+" spaces 142","-76772540559"," spaces  spaces "
+"007143","1.44e+22","007007007"
+"1e5144","0","1e51e51e51e5"
+"a ""b"", c;d145","-146","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2146","14.700000000000001","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>147","49.33333333333333","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1148","18395061562839404","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'149","2.25e-8","'''''''''"
+"ñandú €150","-81067507863","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀151","1.52e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 152","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007153","-154","007007007007007007007007007007007007007"
+"1e5154","15.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d155","52","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2156","19382715874938164","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>157","2.37e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1158","-85362475167","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'159","1.6e+22","'''''''''''''''''''"
+"ñandú €160","0",""
+"漢字 😀161","-162","漢字 😀"
+" spaces 162","16.3"," spaces  spaces "
+"007163","54.666666666666664","007007007"
+"1e5164","20370370187036924","1e51e51e51e5"
+"a ""b"", c;d165","2.49e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2166","-89657442471","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>167","1.68e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1168","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'169","-170","'''''''''"
+"ñandú €170","17.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀171","57.33333333333333","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 172","21358024499135684"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007173","2.61e-8","007007007007007007007007007007007007007"
+"1e5174","-93952409775","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d175","1.76e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2176","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>177","-178","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1178","17.900000000000002","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'179","60","'''''''''''''''''''"
+"ñandú €180","22345678811234444",""
+"漢字 😀181","2.73e-8","漢字 😀"
+" spaces 182","-98247377079"," spaces  spaces "
+"007183","1.84e+22","007007007"
+"1e5184","0","1e51e51e51e5"
+"a ""b"", c;d185","-186","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2186","18.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>187","62.666666666666664","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1188","23333333123333204","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'189","2.85e-8","'''''''''"
+"ñandú €190","-102542344383","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀191","1.92e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 192","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007193","-194","007007007007007007007007007007007007007"
+"1e5194","19.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d195","65.33333333333333","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2196","24320987435431964","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>197","2.97e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1198","-106837311687","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'199","2e+22","'''''''''''''''''''"
+"ñandú €200","0",""
+"漢字 😀201","-202","漢字 😀"
+" spaces 202","20.3"," spaces  spaces "
+"007203","68","007007007"
+"1e5204","25308641747530724","1e51e51e51e5"
+"a ""b"", c;d205","3.09e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2206","-111132278991","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>207","2.08e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1208","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'209","-210","'''''''''"
+"ñandú €210","21.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀211","70.66666666666666","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 212","26296296059629484"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007213","3.21e-8","007007007007007007007007007007007007007"
+"1e5214","-115427246295","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d215","2.16e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2216","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>217","-218","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1218","21.900000000000002","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'219","73.33333333333333","'''''''''''''''''''"
+"ñandú €220","27283950371728244",""
+"漢字 😀221","3.33e-8","漢字 😀"
+" spaces 222","-119722213599"," spaces  spaces "
+"007223","2.24e+22","007007007"
+"1e5224","0","1e51e51e51e5"
+"a ""b"", c;d225","-226","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2226","22.700000000000003","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>227","76","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1228","28271604683827004","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'229","3.45e-8","'''''''''"
+"ñandú €230","-124017180903","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀231","2.32e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 232","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007233","-234","007007007007007007007007007007007007007"
+"1e5234","23.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d235","78.66666666666666","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2236","29259258995925764","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>237","3.57e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1238","-128312148207","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'239","2.4e+22","'''''''''''''''''''"
+"ñandú €240","0",""
+"漢字 😀241","-242","漢字 😀"
+" spaces 242","24.3"," spaces  spaces "
+"007243","81.33333333333333","007007007"
+"1e5244","30246913308024524","1e51e51e51e5"
+"a ""b"", c;d245","3.69e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2246","-132607115511","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>247","2.48e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1248","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'249","-250","'''''''''"
+"ñandú €250","25.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀251","84","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 252","31234567620123284"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007253","3.81e-8","007007007007007007007007007007007007007"
+"1e5254","-136902082815","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d255","2.56e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2256","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>257","-258","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1258","25.900000000000002","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'259","86.66666666666666","'''''''''''''''''''"
+"ñandú €260","32222221932222044",""
+"漢字 😀261","3.93e-8","漢字 😀"
+" spaces 262","-141197050119"," spaces  spaces "
+"007263","2.64e+22","007007007"
+"1e5264","0","1e51e51e51e5"
+"a ""b"", c;d265","-266","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2266","26.700000000000003","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>267","89.33333333333333","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1268","33209876244320804","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'269","4.05e-8","'''''''''"
+"ñandú €270","-145492017423","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀271","2.72e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 272","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007273","-274","007007007007007007007007007007007007007"
+"1e5274","27.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d275","92","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2276","34197530556419564","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>277","4.17e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1278","-149786984727","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'279","2.8e+22","'''''''''''''''''''"
+"ñandú €280","0",""
+"漢字 😀281","-282","漢字 😀"
+" spaces 282","28.3"," spaces  spaces "
+"007283","94.66666666666666","007007007"
+"1e5284","35185184868518324","1e51e51e51e5"
+"a ""b"", c;d285","4.29e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2286","-154081952031","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>287","2.88e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1288","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'289","-290","'''''''''"
+"ñandú €290","29.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀291","97.33333333333333","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 292","36172839180617090"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007293","4.41e-8","007007007007007007007007007007007007007"
+"1e5294","-158376919335","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d295","2.96e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2296","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>297","-298","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1298","29.900000000000002","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'299","100","'''''''''''''''''''"
+"ñandú €300","37160493492715850",""
+"漢字 😀301","4.53e-8","漢字 😀"
+" spaces 302","-162671886639"," spaces  spaces "
+"007303","3.04e+22","007007007"
+"1e5304","0","1e51e51e51e5"
+"a ""b"", c;d305","-306","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2306","30.700000000000003","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>307","102.66666666666666","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1308","38148147804814610","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'309","4.65e-8","'''''''''"
+"ñandú €310","-166966853943","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀311","3.12e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 312","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007313","-314","007007007007007007007007007007007007007"
+"1e5314","31.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d315","105.33333333333333","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2316","39135802116913370","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>317","4.77e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1318","-171261821247","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'319","3.2e+22","'''''''''''''''''''"
+"ñandú €320","0",""
+"漢字 😀321","-322","漢字 😀"
+" spaces 322","32.300000000000004"," spaces  spaces "
+"007323","108","007007007"
+"1e5324","40123456429012130","1e51e51e51e5"
+"a ""b"", c;d325","4.89e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2326","-175556788551","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>327","3.28e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1328","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'329","-330","'''''''''"
+"ñandú €330","33.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀331","110.66666666666666","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 332","41111110741110890"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007333","5.01e-8","007007007007007007007007007007007007007"
+"1e5334","-179851755855","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d335","3.36e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2336","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>337","-338","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1338","33.9","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'339","113.33333333333333","'''''''''''''''''''"
+"ñandú €340","42098765053209650",""
+"漢字 😀341","5.13e-8","漢字 😀"
+" spaces 342","-184146723159"," spaces  spaces "
+"007343","3.44e+22","007007007"
+"1e5344","0","1e51e51e51e5"
+"a ""b"", c;d345","-346","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2346","34.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>347","116","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1348","43086419365308410","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'349","5.25e-8","'''''''''"
+"ñandú €350","-188441690463","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀351","3.52e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 352","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007353","-354","007007007007007007007007007007007007007"
+"1e5354","35.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d355","118.66666666666666","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2356","44074073677407170","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>357","5.37e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1358","-192736657767","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'359","3.6e+22","'''''''''''''''''''"
+"ñandú €360","0",""
+"漢字 😀361","-362","漢字 😀"
+" spaces 362","36.300000000000004"," spaces  spaces "
+"007363","121.33333333333333","007007007"
+"1e5364","45061727989505930","1e51e51e51e5"
+"a ""b"", c;d365","5.49e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2366","-197031625071","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>367","3.68e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1368","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'369","-370","'''''''''"
+"ñandú €370","37.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀371","124","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 372","46049382301604690"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007373","5.61e-8","007007007007007007007007007007007007007"
+"1e5374","-201326592375","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d375","3.76e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2376","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>377","-378","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1378","37.9","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'379","126.66666666666666","'''''''''''''''''''"
+"ñandú €380","47037036613703450",""
+"漢字 😀381","5.73e-8","漢字 😀"
+" spaces 382","-205621559679"," spaces  spaces "
+"007383","3.84e+22","007007007"
+"1e5384","0","1e51e51e51e5"
+"a ""b"", c;d385","-386","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2386","38.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>387","129.33333333333331","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1388","48024690925802210","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'389","5.85e-8","'''''''''"
+"ñandú €390","-209916526983","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀391","3.92e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 392","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007393","-394","007007007007007007007007007007007007007"
+"1e5394","39.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d395","132","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2396","49012345237900970","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>397","5.97e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1398","-214211494287","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'399","4e+22","'''''''''''''''''''"
+"ñandú €400","0",""
+"漢字 😀401","-402","漢字 😀"
+" spaces 402","40.300000000000004"," spaces  spaces "
+"007403","134.66666666666666","007007007"
+"1e5404","49999999549999730","1e51e51e51e5"
+"a ""b"", c;d405","6.09e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2406","-218506461591","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>407","4.08e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1408","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'409","-410","'''''''''"
+"ñandú €410","41.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀411","137.33333333333331","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 412","50987653862098490"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007413","6.21e-8","007007007007007007007007007007007007007"
+"1e5414","-222801428895","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d415","4.16e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2416","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>417","-418","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1418","41.900000000000006","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'419","140","'''''''''''''''''''"
+"ñandú €420","51975308174197250",""
+"漢字 😀421","6.33e-8","漢字 😀"
+" spaces 422","-227096396199"," spaces  spaces "
+"007423","4.24e+22","007007007"
+"1e5424","0","1e51e51e51e5"
+"a ""b"", c;d425","-426","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2426","42.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>427","142.66666666666666","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1428","52962962486296010","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'429","6.45e-8","'''''''''"
+"ñandú €430","-231391363503","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀431","4.32e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 432","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007433","-434","007007007007007007007007007007007007007"
+"1e5434","43.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d435","145.33333333333331","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2436","53950616798394770","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>437","6.57e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1438","-235686330807","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'439","4.4e+22","'''''''''''''''''''"
+"ñandú €440","0",""
+"漢字 😀441","-442","漢字 😀"
+" spaces 442","44.300000000000004"," spaces  spaces "
+"007443","148","007007007"
+"1e5444","54938271110493530","1e51e51e51e5"
+"a ""b"", c;d445","6.69e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2446","-239981298111","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>447","4.48e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1448","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'449","-450","'''''''''"
+"ñandú €450","45.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀451","150.66666666666666","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 452","55925925422592290"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007453","6.81e-8","007007007007007007007007007007007007007"
+"1e5454","-244276265415","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d455","4.56e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2456","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>457","-458","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1458","45.900000000000006","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'459","153.33333333333331","'''''''''''''''''''"
+"ñandú €460","56913579734691050",""
+"漢字 😀461","6.93e-8","漢字 😀"
+" spaces 462","-248571232719"," spaces  spaces "
+"007463","4.64e+22","007007007"
+"1e5464","0","1e51e51e51e5"
+"a ""b"", c;d465","-466","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2466","46.7","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>467","156","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1468","57901234046789810","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'469","7.05e-8","'''''''''"
+"ñandú €470","-252866200023","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀471","4.72e+22","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 472","0"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007473","-474","007007007007007007007007007007007007007"
+"1e5474","47.5","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d475","158.66666666666666","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2476","58888888358888570","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>477","7.17e-8","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1478","-257161167327","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'479","4.8e+22","'''''''''''''''''''"
+"ñandú €480","0",""
+"漢字 😀481","-482","漢字 😀"
+" spaces 482","48.300000000000004"," spaces  spaces "
+"007483","161.33333333333331","007007007"
+"1e5484","59876542670987330","1e51e51e51e5"
+"a ""b"", c;d485","7.29e-8","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2486","-261456134631","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>487","4.88e+22","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1488","0","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'489","-490","'''''''''"
+"ñandú €490","49.1","ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €ñandú €"
+"漢字 😀491","164","漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀漢字 😀"
+" spaces 492","60864196983086090"," spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces  spaces "
+"007493","7.41e-8","007007007007007007007007007007007007007"
+"1e5494","-265751101935","1e51e51e51e51e51e51e51e51e51e51e51e51e51e5"
+"a ""b"", c;d495","4.96e+22","a ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;da ""b"", c;d"
+"line 1
+line 2496","0","line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2line 1
+line 2"
+"<b>&amp;</b>497","-498","<b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b><b>&amp;</b>"
+"=1+1498","49.900000000000006","=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1=1+1"
+"'499","166.66666666666666","'''''''''''''''''''"
