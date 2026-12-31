@@ -16,7 +16,7 @@
   "scripts": {
     "test": "tsx --test tests/**/*.test.ts",
     "test:large": "pnpm build && node tests/large-xlsx-memory.mjs",
-    "test:coverage": "tsx --test --experimental-test-coverage tests/**/*.test.ts",
+    "test:coverage": "tsx --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-exclude=src/cli/help.ts tests/**/*.test.ts",
     "prettier": "prettier --write ./src/**/*.ts",
     "dev": "tsx --watch src/run.ts",
     "build": "rollup -c rollup.config.js --environment NODE_ENV:production --forceExit",
@@ -80,6 +80,7 @@
   },
   "dependencies": {
     "@e965/xlsx": "0.20.3",
+    "basic-ftp": "6.2.8",
     "csv-parse": "7.0.3",
     "sax": "2.0.1",
     "yauzl": "3.4.0"

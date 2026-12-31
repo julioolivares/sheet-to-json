@@ -1,6 +1,17 @@
+import { closeSync } from 'node:fs'
 import { pipeline, type Readable, Transform } from 'node:stream'
 import { crc32 } from 'node:zlib'
 import yauzl from 'yauzl'
+
+/** The path of the file, or its descriptor if it is already open. */
+type ZipFileInput = string | number
+
+function openZipFile(file: ZipFileInput): Promise<yauzl.ZipFile> {
+  const options = { lazyEntries: true, autoClose: false }
+  return typeof file === 'string'
+    ? yauzl.openPromise(file, options)
+    : yauzl.fromFdPromise(file, options)
+}
 
 /** Passes the content of a part on, and fails at its end if it is damaged. yauzl does not check the CRC. */
 function createCrcCheck({ fileName, crc32: expected }: yauzl.Entry): Transform {
@@ -30,12 +41,12 @@ class ZipArchive {
     private readonly entries: Map<string, yauzl.Entry>
   ) {}
 
-  static async open(filePath: string): Promise<ZipArchive> {
-    const zip = await yauzl
-      .openPromise(filePath, { lazyEntries: true, autoClose: false })
-      .catch((error: Error) => {
-        throw new Error(`Not a valid Excel file: ${error.message}`, { cause: error })
-      })
+  /** A descriptor is closed with the archive, and also if it cannot be opened. */
+  static async open(file: ZipFileInput): Promise<ZipArchive> {
+    const zip = await openZipFile(file).catch((error: Error) => {
+      if (typeof file === 'number') closeSync(file)
+      throw new Error(`Not a valid Excel file: ${error.message}`, { cause: error })
+    })
     try {
       const entries = new Map<string, yauzl.Entry>()
       for await (const entry of zip.eachEntry()) entries.set(toEntryKey(entry.fileName), entry)
@@ -64,4 +75,6 @@ class ZipArchive {
   }
 }
 
+/* node:coverage disable */
 export { ZipArchive }
+export type { ZipFileInput }

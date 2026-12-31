@@ -4,40 +4,49 @@ import { basename } from 'node:path'
 import { readCsvRows } from './csv'
 import type { Events } from './Events.interface'
 import { readExcelFile } from './excel'
+import { locate } from './fileLocation'
 import type { RowFilter } from './filter.interface'
 import type { RowMapper } from './mapper.interface'
 import type { ReaderOptions } from './readerOptions.interface'
-import { toHeaders, toRowObject } from './rowObject'
+import { readRemoteFile } from './remoteWorksheets'
+import { findRepeatedHeaders, toHeaders, toRowObject } from './rowObject'
 import type { Worksheet } from './worksheet.interface'
 
 type Worksheets = AsyncIterable<Worksheet> | Iterable<Worksheet>
 
 const CSV_EXTENSION = /\.csv$/i
 
-function assertFileExists(path: string): void {
+/** Finds the file. It only checks that it exists if it is in this computer. */
+function findFile(path: string): string | URL {
   if (!path) {
     throw new Error('File path is required')
   }
 
-  if (!existsSync(path)) {
-    throw new Error(`File does not exist: ${path}`)
+  const file = locate(path)
+  if (typeof file === 'string' && !existsSync(file)) {
+    throw new Error(`File does not exist: ${file}`)
   }
+  return file
 }
 
 /** Emits the rows of a file as events, and controls when it reads: `start`, `pause`, `resume` and `destroy`. */
 class SheetReader extends EventEmitter {
-  private readonly path: string
+  /** Its path, or its URL if it has to be downloaded. */
+  private readonly file: string | URL
   private readonly encoding: BufferEncoding
   private readonly delimiter: string
   private readonly headers?: string[][]
+  private readonly headerRow: number
   private readonly includeFirstRow: boolean
   private readonly maxRows?: number
   private readonly sheetName?: string
   private readonly mappers?: RowMapper[]
   private readonly filters?: RowFilter[]
 
-  /** Only for a CSV: an Excel file is closed by its own reader. */
+  /** Only for a local CSV: an Excel file is closed by its own reader. */
   private csvStream?: ReadStream
+  /** Stops the download of a remote file. */
+  private readonly abortController = new AbortController()
   private emittedRows = 0
   /** From `start()` until just before 'end' or 'error'. */
   private reading = false
@@ -51,13 +60,14 @@ class SheetReader extends EventEmitter {
   private ended = false
 
   /**
-   * @throws {Error} Will throw an error if the file path is not provided or if the file does not exist.
+   * @throws {Error} Will throw an error if the file path is not provided, if the file does not exist or if the URL is not valid.
    */
   constructor({
     path,
     encoding,
     delimiter,
     headers,
+    headerRow,
     includeFirstRow,
     maxRows,
     sheetName,
@@ -65,12 +75,12 @@ class SheetReader extends EventEmitter {
     filters,
   }: ReaderOptions) {
     super()
-    assertFileExists(path)
-    this.path = path
+    this.file = findFile(path)
     // `||` because an empty text also means the default
     this.encoding = encoding || 'utf-8'
     this.delimiter = delimiter || ','
     this.headers = headers
+    this.headerRow = headerRow || 1
     this.includeFirstRow = includeFirstRow || false
     this.maxRows = maxRows
     this.sheetName = sheetName
@@ -91,13 +101,13 @@ class SheetReader extends EventEmitter {
         )
       }
 
-      // Two readings at the same time would emit every row twice
-      if (!this.reading) {
+      // Two readings at the same time would emit every row twice, and a reader that is destroyed or reached `maxRows` has
+      // nothing else to emit
+      if (!this.reading && !this.isStopped()) {
         const worksheets = this.openWorksheets()
         this.reading = true
         this.emittedRows = 0
-        // A reader that is destroyed or reached `maxRows` has nothing else to emit
-        this.ended = this.isStopped()
+        this.ended = false
         void this.read(worksheets)
       }
     } catch (error) {
@@ -111,7 +121,7 @@ class SheetReader extends EventEmitter {
   /**
    * Registers a listener for an event.
    *
-   * @param event - `'row'`, `'end'` or `'error'`.
+   * @param event - `'row'`, `'end'`, `'error'` or `'warning'`.
    * @param listener - Receives the data of the event.
    */
   public on<K extends keyof Events>(event: K, listener: Events[K]): this {
@@ -148,6 +158,7 @@ class SheetReader extends EventEmitter {
     this.pause()
     this.destroyed = true
     this.csvStream?.destroy()
+    this.abortController.abort()
     // A paused reader has to wake up to close the file
     this.wakeUp?.()
     this.emitEnd()
@@ -155,10 +166,16 @@ class SheetReader extends EventEmitter {
 
   /** A CSV is read as a file with only one worksheet, which has the name of the file. */
   private openWorksheets(): Worksheets {
-    if (!CSV_EXTENSION.test(this.path)) return readExcelFile(this.path, this.sheetName)
+    const { file, encoding, delimiter, sheetName } = this
+    if (file instanceof URL) {
+      const { signal } = this.abortController
+      return readRemoteFile(file, { encoding, delimiter, sheetName, signal })
+    }
 
-    this.csvStream = createReadStream(this.path, { encoding: this.encoding })
-    return [{ name: basename(this.path), rows: readCsvRows(this.csvStream, this.delimiter) }]
+    if (!CSV_EXTENSION.test(file)) return readExcelFile(file, sheetName)
+
+    this.csvStream = createReadStream(file, { encoding })
+    return [{ name: basename(file), rows: readCsvRows(this.csvStream, delimiter) }]
   }
 
   /** Emits every event of the file, in order: its rows, and then 'end' or 'error'. */
@@ -183,7 +200,8 @@ class SheetReader extends EventEmitter {
     for await (const { name: sheetName, rows } of worksheets) {
       const mapper = this.mappers?.[sheetIndex]
       const filter = this.filters?.[sheetIndex]
-      let headers = this.headers?.[sheetIndex]
+      const customHeaders = this.headers?.[sheetIndex]
+      let headers: string[] | undefined
       sheetIndex++
 
       for await (const group of rows) {
@@ -191,8 +209,14 @@ class SheetReader extends EventEmitter {
           while (this.mustWait()) await this.waitForWakeUp()
           if (this.isStopped()) return
 
-          headers ||= toHeaders(values)
-          if (rowNumber === 1 && !this.includeFirstRow) continue
+          if (rowNumber < this.headerRow) continue
+          // A row that gives the headers is not data, also when the table starts in a lower row
+          const givesHeaders = !headers && !customHeaders
+          if (!headers) {
+            headers = customHeaders || toHeaders(values)
+            this.warnOfRepeatedHeaders(headers, sheetName)
+          }
+          if ((givesHeaders || rowNumber === this.headerRow) && !this.includeFirstRow) continue
 
           const rowObject = toRowObject(values, headers)
           if (filter && !filter(rowObject)) continue
@@ -212,6 +236,17 @@ class SheetReader extends EventEmitter {
     this.emit('row', data)
     this.emittedRows++
     if (this.maxRows && this.emittedRows >= this.maxRows) this.limitReached = true
+  }
+
+  private warnOfRepeatedHeaders(headers: string[], sheetName: string): void {
+    const repeatedHeaders = findRepeatedHeaders(headers)
+    if (repeatedHeaders.length === 0) return
+
+    const names = repeatedHeaders.map((header) => `"${header}"`).join(', ')
+    const message = `The sheet "${sheetName}" has several columns with the same name: ${names}. Each row keeps only one of their values. Use the option "headers" to give them different names.`
+    const hasListener = this.emit('warning', { message, sheetName, headers: repeatedHeaders })
+    // The rows lose data, so it is never silent
+    if (!hasListener) process.emitWarning(message, 'SheetToJsonWarning')
   }
 
   private emitEnd(): void {
@@ -240,4 +275,5 @@ class SheetReader extends EventEmitter {
   }
 }
 
+/* node:coverage disable */
 export { SheetReader }

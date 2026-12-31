@@ -36,6 +36,8 @@ async function writeCsvFiles(): Promise<void> {
         'mixed-line-breaks': 'a,b\r\n1,2\n3,4\r5,6',
         bom: '\ufeffid,b\n1,2\n',
         'short-rows': 'a,b,c\n1\n1,2,3\n',
+        'title-above-table': 'Report 2026\n\nid,name\n1,Ana\n2,Eva\n',
+        'repeated-headers': 'id,phone,phone,,,id\n1,10,20,,,3\n',
         empty: '',
         'only-headers': 'a,b\n',
         semicolon: 'id;price;note\r\n1;9,50;"a;b\nc"\r\n',
@@ -174,6 +176,45 @@ async function writeXlsxFiles(): Promise<void> {
             strings:
                 '<si><r><t xml:space="preserve">a </t></r><r><rPr><b/><sz val="12"/><color rgb="FFFF0000"/><rFont val="Arial"/></rPr><t>b</t></r></si>',
         },
+        'font-properties': {
+            sheets: { S: sharedColumn(1) },
+            strings: `<si><r><t>10 m</t></r>
+                <r><rPr><vertAlign val="superscript"/><rFont val="Calibri"/><family val="2"/><charset val="0"/></rPr><t>2</t></r>
+                <r><rPr><i/><u/></rPr><t>new</t></r><r><rPr><strike/><outline/></rPr><t>old</t></r></si>`,
+        },
+        // Excel can also write that a format is not used
+        'formats-turned-off': {
+            sheets: { S: sharedColumn(1) },
+            strings: `<si><r><rPr><b/><sz val="11"/></rPr><t>bold </t></r>
+                <r><rPr><b val="0"/><i val="false"/><u val="none"/><sz val="11"/></rPr><t>normal </t></r>
+                <r><rPr><b val="1"/><i val="true"/><u val="double"/></rPr><t>all</t></r></si>`,
+        },
+        // A color can also be one of the theme of the workbook
+        'font-colors': {
+            sheets: { S: sharedColumn(1) },
+            strings: `<si><r><rPr><color rgb="FF00FF00"/></rPr><t>green </t></r>
+                <r><rPr><color theme="0"/></rPr><t>first </t></r><r><rPr><color theme="4"/></rPr><t>fifth</t></r></si>`,
+        },
+        'phonetic-guides-in-cells': {
+            sheets: {
+                S: `<row>
+                    <c t="inlineStr"><is><t>東京</t><rPh sb="0" eb="2"><t>トウキョウ</t></rPh><phoneticPr fontId="1"/></is></c>
+                    <c t="inlineStr"><is><r><t>大</t></r><r><t>阪</t></r><rPh sb="0" eb="1"><t>オオ</t></rPh><rPh sb="1" eb="2"><t>サカ</t></rPh></is></c>
+                    <c t="inlineStr"><is><t>next</t></is></c>
+                </row>`,
+            },
+        },
+        // Some programs write the tag of the value also when there is no value
+        'empty-values': {
+            sheets: { S: '<row><c><f>SUM(1,1)</f><v></v></c><c><v></v></c><c t="b"><v/></c><c><v>1</v></c></row>' },
+        },
+        'iso-dates': {
+            sheets: {
+                S: `<row>${['2026-01-02', '2026-01-02T12:00:00.000', '2026-01-02T12:00:00Z', '2026-01-02T12:00:00+02:00']
+                    .map((date) => `<c t="d"><v>${date}</v></c>`)
+                    .join('')}</row>`,
+            },
+        },
         dates: { sheets: { S: '<row><c s="1"><v>46024.5</v></c><c t="d"><v>2026-01-02T12:00:00</v></c></row>' } },
         'long-texts': {
             sheets: { S: sharedColumn(longTexts.length) },
@@ -201,12 +242,38 @@ async function writeXlsxFiles(): Promise<void> {
                 S: `<row r="1">${text('C1', 'x')}${text('D1', 'y')}</row><row r="2">${number('C2', 1)}${number('D2', 2)}</row>`,
             },
         },
+        'title-above-table': {
+            sheets: {
+                S: `<row r="1">${text('A1', 'Report 2026')}</row><row r="3">${text('A3', 'id')}${text('B3', 'name')}</row><row r="4">${number('A4', 1)}${text('B4', 'Ana')}</row>`,
+                T: `<row r="3">${text('A3', 'x')}</row><row r="4">${number('A4', 5)}</row>`,
+            },
+        },
+        'starts-in-row-3': {
+            sheets: {
+                S: `<row r="3">${text('A3', 'id')}${text('B3', 'name')}</row><row r="4">${number('A4', 1)}${text('B4', 'Ana')}</row>`,
+            },
+        },
+        'repeated-headers': {
+            sheets: {
+                S: `<row r="1">${text('A1', 'id')}</row><row r="2">${number('A2', 1)}</row>`,
+                T: `<row r="1">${text('A1', 'a')}${text('B1', 'a')}</row><row r="2">${number('A2', 1)}${number('B2', 2)}</row><row r="3">${number('A3', 3)}</row>`,
+            },
+        },
         'headers-with-format': {
             sheets: {
                 S: `<row r="1"><c r="A1" t="s"><v>0</v></c><c r="B1" t="str"><f>"t"</f><v>total</v></c>${number('C1', 2026)}</row>
                     <row r="2">${number('A2', 1)}${number('B2', 2)}${number('C2', 3)}</row>`,
             },
             strings: '<si><r><t>na</t></r><r><rPr><b/></rPr><t>me</t></r></si>',
+        },
+        'headers-without-text': {
+            sheets: {
+                S: `<row r="1">
+                        <c r="A1" t="e"><v>#N/A</v></c><c r="B1" t="e"><f>1/0</f><v>#DIV/0!</v></c>
+                        <c r="C1"><f>YEAR(NOW())</f></c><c r="D1"><f>2025+1</f><v>2026</v></c>
+                    </row>
+                    <row r="2">${number('A2', 1)}${number('B2', 2)}${number('C2', 3)}${number('D2', 4)}</row>`,
+            },
         },
         'gaps-between-rows': {
             sheets: {
@@ -225,6 +292,10 @@ async function writeXlsxFiles(): Promise<void> {
         'prefixes-and-bom': withSheetXml(
             '\ufeff<x:worksheet xmlns:x="m"><x:sheetData><x:row r="1"><x:c r="A1"><x:v>9</x:v></x:c></x:row></x:sheetData></x:worksheet>'
         ),
+        'without-link-to-workbook': {
+            sheets: { S: table('a', 1) },
+            parts: { '_rels/.rels': relationships([['rId1', 'extended-properties', 'docProps/app.xml']]) },
+        },
         numbers: { sheets: { S: numbersSheet(NUMBERS_COUNT) } },
         'few-numbers': { sheets: { S: numbersSheet(FEW_NUMBERS_COUNT) } },
 
@@ -284,6 +355,15 @@ async function writeXlsFiles(): Promise<void> {
     await save('xls/not-a-sheet.xls', 'not a sheet')
     await save('xls/is-really-html.xls', '<table></table>')
     await save('xls/is-really-xlsx.xls', await readFile(MULTI_SHEET_XLSX))
+    const shortNumber = encode(numbers(1), 'biff8')
+    // The type of the record of a number, and its length: 14 bytes
+    shortNumber[shortNumber.indexOf(Buffer.from([0x03, 0x02, 14, 0])) + 2] = 10
+    await save('xls/short-number.xls', shortNumber)
+    // The formula `TRUE`, after its length, with a type of result that does not exist, and an unknown error code
+    const formula = { t: 's', bf: Buffer.from([2, 0, 0x1d, 1]) }
+    const unknownValues = encode(workbookOf({ S: [['formula', 'error'], [formula, { t: 'e', v: 99 }]] }), 'biff8')
+    unknownValues[unknownValues.indexOf(Buffer.from([3, 0, 0, 0, 0, 0, 0xff, 0xff]))] = 4
+    await save('xls/unknown-values.xls', unknownValues)
     const whole = await readFile(LIBREOFFICE_XLS)
     for (const percent of [10, 50, 90]) {
         await save(`xls/cut-at-${percent}-percent.xls`, whole.subarray(0, (whole.length * percent) / 100))

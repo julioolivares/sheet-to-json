@@ -10,6 +10,7 @@ type ReaderOptions = {
   encoding?: BufferEncoding
   delimiter?: string
   headers?: string[][]
+  headerRow?: number
   includeFirstRow?: boolean
   maxRows?: number
   sheetName?: string

@@ -20,13 +20,13 @@ const ERROR_TEXTS: Record<number, string> = {
 /** The library leaves holes in the place of the cells and rows that the file does not have. */
 type SparseCells = (CellObject | undefined)[]
 
-async function loadWorkbook(filePath: string): Promise<WorkBook> {
+async function loadWorkbook(file: string | Buffer): Promise<WorkBook> {
   // Imported here so that only the programs that read .xls files load the library
   const { read, set_cptable } = await import('@e965/xlsx')
   // The files of Excel 95 and older have their texts in the encoding of each country
   set_cptable(await import('@e965/xlsx/dist/cpexcel'))
 
-  const content = await readFile(filePath)
+  const content = typeof file === 'string' ? await readFile(file) : file
   try {
     return read(content, { dense: true, cellHTML: false, cellText: false })
   } catch (error) {
@@ -72,9 +72,10 @@ async function* readRows(sheet: WorkSheet): AsyncGenerator<WorksheetRow[]> {
 /**
  * Yields the worksheets of an .xls, or only the one called `sheetName`. This format cannot be streamed, so the whole
  * file is in memory. It has 65,536 rows for each sheet at most.
+ * @param file - The path of the file, or its whole content.
  */
-async function* readXls(filePath: string, sheetName?: string): AsyncGenerator<Worksheet> {
-  const workbook = await loadWorkbook(filePath)
+async function* readXls(file: string | Buffer, sheetName?: string): AsyncGenerator<Worksheet> {
+  const workbook = await loadWorkbook(file)
   for (const name of workbook.SheetNames) {
     if (sheetName && name !== sheetName) continue
     const sheet = workbook.Sheets[name]
@@ -83,4 +84,5 @@ async function* readXls(filePath: string, sheetName?: string): AsyncGenerator<Wo
   }
 }
 
+/* node:coverage disable */
 export { readXls }

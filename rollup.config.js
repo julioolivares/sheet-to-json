@@ -7,8 +7,13 @@ const watch = {
     clearScreen: false,
     include: 'src/**/*.ts'
 }
-const plugins = [typescript()]
-const external = ['yauzl', 'sax', 'csv-parse', '@e965/xlsx', '@e965/xlsx/dist/cpexcel', 'node:events', 'node:stream', 'node:fs', 'node:path', 'node:fs/promises', 'node:url', 'node:zlib']
+/** The comments for the test coverage are of no use in the package. */
+const withoutCoverageComments = {
+    name: 'without-coverage-comments',
+    transform: (code) => ({ code: code.replace(/^ *\/\* node:coverage .*\*\/\r?\n/gm, ''), map: null })
+}
+const plugins = isDevelopment ? [typescript()] : [typescript(), withoutCoverageComments]
+const external = ['yauzl', 'sax', 'basic-ftp', 'csv-parse', '@e965/xlsx', '@e965/xlsx/dist/cpexcel', 'node:events', 'node:stream', 'node:fs', 'node:path', 'node:fs/promises', 'node:url', 'node:zlib', 'node:crypto', 'node:os', 'node:util', 'node:stream/consumers']
 
 const onwarn = (warning, warn) => {
 

@@ -1,3 +1,22 @@
+## [2.1.0](https://github.com/julioolivares/sheet-to-json/compare/v2.0.0...v2.1.0) (2026-12-31)
+
+### Features
+
+* Read public files from a URL in `path`, also in the CLI: `https://`, `http://`, `s3://`, `gs://`, `ftp://` and `file://`. The format is detected by the content, so the URL does not need an extension.
+* Read tables that do not start in the first row, with the new `headerRow` option or `-r` in the CLI.
+* Emit the new `warning` event when several columns have the same name, because each row keeps only one of their values. Without a listener, Node.js shows the warning in the console.
+
+### Bug Fixes
+
+* **Excel:** do not emit the headers as a row of data when the table starts in a lower row.
+* Use `''` as the key of the columns without a header in every format. It was `"undefined"` in Excel files, and when `headers` has fewer names than columns, so change your code if it reads `row.undefined`.
+* **Excel:** do not mark as `true` the formats that are turned off in a text with several formats, such as bold.
+* **Excel:** give the `theme` of the color of a font as a number. It was a text, so change your code if it compares it with `'1'`.
+
+### Dependencies
+
+* Add `basic-ftp`, which is only loaded to read `ftp://` URLs.
+
 ## [2.0.0](https://github.com/julioolivares/sheet-to-json/compare/v1.2.0...v2.0.0) (2026-12-31)
 
 ### Features

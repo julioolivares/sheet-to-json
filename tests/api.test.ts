@@ -10,7 +10,7 @@ const FIXTURES = path.resolve(__dirname, 'fixtures')
 const CSV_PATH = path.join(FIXTURES, 'sample.csv')
 const QUOTED_CSV = path.join(FIXTURES, 'quoted.csv')
 const XLSX_PATH = path.join(FIXTURES, 'files', 'large', 'large_data_set.xlsx')
-/** Its sheets are 'Año', with 199 rows, and 'Dos', with 2. */
+/** Its sheets are 'Año', with 199 rows, and 'Dos', with 1. The headers of 'Dos' are in row 5. */
 const TWO_SHEETS_XLSX = path.join(FIXTURES, 'libreoffice.xlsx')
 
 // ─── helpers ────────────────────────────────────────────────
@@ -247,7 +247,7 @@ describe('sheetToJson – XLSX', () => {
         const reader = sheetToJson({ path: TWO_SHEETS_XLSX, sheetName: 'Dos' })
         const rows = await collect(reader)
 
-        assert.equal(rows.length, 2)
+        assert.equal(rows.length, 1)
         assert.ok(rows.every(r => r.sheetName === 'Dos'))
     })
 

@@ -2,6 +2,7 @@ import { readFile, writeFile } from 'node:fs/promises'
 import { resolve } from 'node:path'
 import { HELP } from './cli/help'
 import { type ConvertOptions, parseArguments } from './cli/parseArguments'
+import { isUrl } from './fileLocation'
 import { sheetToJson } from './readerStream'
 
 /** Reports an error in one line and exits. */
@@ -24,7 +25,7 @@ async function writeRows(output: string, rows: object[]): Promise<void> {
 
 /** Prints each row as soon as it is read or, with `output`, writes all of them to that file at the end. */
 function convert({ path, output, ...readerOptions }: ConvertOptions): void {
-  const reader = sheetToJson({ ...readerOptions, path: resolve(path) })
+  const reader = sheetToJson({ ...readerOptions, path: isUrl(path) ? path : resolve(path) })
   const rows: object[] = []
   let writing: Promise<void> | undefined
 
@@ -37,6 +38,9 @@ function convert({ path, output, ...readerOptions }: ConvertOptions): void {
   })
 
   reader.on('error', fail)
+
+  // In stderr, so it does not mix with the rows
+  reader.on('warning', ({ message }) => console.error('Warning:', message))
 
   reader.on('end', () => {
     if (output) writing = writeRows(output, rows).catch(fail)

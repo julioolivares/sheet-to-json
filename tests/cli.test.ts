@@ -4,18 +4,23 @@ import { execFile, spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { existsSync, unlinkSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
+import { createServer } from 'node:http'
+import type { AddressInfo } from 'node:net'
 import path from 'node:path'
 import { FIXTURES, fixture } from './helpers'
 
-const CLI = path.resolve('dist', 'cli.mjs')
+/** The built CLI, or its source when the coverage is measured. */
+const CLI = process.env.NODE_V8_COVERAGE
+    ? ['--import', 'tsx', path.resolve('src', 'cli.ts')]
+    : [path.resolve('dist', 'cli.mjs')]
 const CSV_PATH = path.resolve('tests', 'fixtures', 'sample.csv')
 const XLSX_PATH = fixture('large/large_data_set.xlsx')
-/** Its sheets are 'Año', with 199 rows, and 'Dos', with 2. */
+/** Its sheets are 'Año', with 199 rows, and 'Dos', with 1. The headers of 'Dos' are in row 5. */
 const TWO_SHEETS_XLSX = path.join(FIXTURES, 'libreoffice.xlsx')
 
 function run(args: string[], nodeOptions: string[] = []): Promise<{ stdout: string; stderr: string; code: number | null }> {
     return new Promise((resolve) => {
-        execFile('node', [...nodeOptions, CLI, ...args], { timeout: 30_000 }, (error, stdout, stderr) => {
+        execFile('node', [...nodeOptions, ...CLI, ...args], { timeout: 30_000 }, (error, stdout, stderr) => {
             resolve({ stdout, stderr, code: error?.code ? Number(error.code) : (error ? 1 : 0) })
         })
     })
@@ -286,10 +291,10 @@ describe('CLI – XLSX', () => {
     it('should filter by sheet with --sheet-name', async () => {
         const { stdout, code } = await run([TWO_SHEETS_XLSX, '--sheet-name', 'Dos', '-o', OUTPUT])
         assert.equal(code, 0)
-        assert.ok(stdout.includes('Written 2 rows'))
+        assert.ok(stdout.includes('Written 1 rows'))
 
         const content = JSON.parse(await readFile(OUTPUT, 'utf-8'))
-        assert.equal(content.length, 2)
+        assert.equal(content.length, 1)
 
         unlinkSync(OUTPUT)
     })
@@ -361,7 +366,7 @@ describe('CLI – stop before the end', () => {
     })
 
     it('should stop without an error when the program that reads its output closes it', async () => {
-        const cli = spawn('node', [CLI, BIG_CSV], { stdio: ['ignore', 'pipe', 'pipe'] })
+        const cli = spawn('node', [...CLI, BIG_CSV], { stdio: ['ignore', 'pipe', 'pipe'] })
         let stderr = ''
         cli.stderr.on('data', (chunk) => (stderr += chunk))
         const closed = once(cli, 'close')
@@ -393,5 +398,43 @@ describe('CLI – XLS', () => {
         const { stderr, code } = await run([path.resolve('tests', 'fixtures', 'password.xlsx')])
         assert.equal(code, 1)
         assert.ok(stderr.includes('password'))
+    })
+})
+
+// ─── CLI – URL and headers ──────────────────────────────────
+describe('CLI – URL', () => {
+    it('should read a file from a URL, and show its errors in one line', async (t) => {
+        const content = await readFile(TWO_SHEETS_XLSX)
+        const server = createServer((request, response) => {
+            if (request.url === '/report.xlsx') response.end(content)
+            else response.writeHead(404).end()
+        })
+        await once(server.listen(0, '127.0.0.1'), 'listening')
+        t.after(() => server.close())
+        const origin = `http://127.0.0.1:${(server.address() as AddressInfo).port}`
+
+        const remote = await run([`${origin}/report.xlsx`, '-s', 'Dos'])
+        assert.equal(remote.code, 0)
+        assert.equal(remote.stdout, (await run([TWO_SHEETS_XLSX, '-s', 'Dos'])).stdout)
+
+        const { stderr, code } = await run(['-p', `${origin}/none.csv`])
+        assert.equal(code, 1)
+        assert.match(stderr, /^Error: Could not download http.*\/none\.csv: the server answered 404 Not Found\n$/)
+    })
+})
+
+describe('CLI – headers', () => {
+    it('should use the headers of the row of -r and --header-row', async () => {
+        for (const option of ['-r', '--header-row']) {
+            const { stdout } = await run([fixture('csv/title-above-table.csv'), option, '3'])
+            assert.equal(stdout, '{"id":"1","name":"Ana"}\n{"id":"2","name":"Eva"}\n')
+        }
+    })
+
+    it('should show the warning of the repeated columns in stderr, without mixing it with the rows', async () => {
+        const { stdout, stderr, code } = await run([fixture('csv/repeated-headers.csv')])
+        assert.equal(code, 0)
+        assert.equal(stdout, '{"id":"3","phone":"20","":""}\n')
+        assert.match(stderr, /^Warning: The sheet "repeated-headers\.csv" has several columns with the same name: "phone", "id"\..*\n$/)
     })
 })
