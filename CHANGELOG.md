@@ -1,5 +1,18 @@
 ## [2.0.0](https://github.com/julioolivares/sheet-to-json/compare/v1.2.0...v2.0.0) (2026-12-31)
 
+### Features
+
+* add changelog and releasing guide, update package.json for versioning ([cff4351](https://github.com/julioolivares/sheet-to-json/commit/cff435131960dc0b0f339d7b40b607efb10bac95))
+* add filters option to skip rows ([a4f7a76](https://github.com/julioolivares/sheet-to-json/commit/a4f7a76c5374c07f2289549679f5a3767f0dc935))
+* add support for custom CSV delimiters and improve error handling ([15c3554](https://github.com/julioolivares/sheet-to-json/commit/15c35548885cdf8989e37f186b238e6be127f74e))
+* update .prettierignore, enhance README.md, and add release check script ([d622c61](https://github.com/julioolivares/sheet-to-json/commit/d622c6162d20c41e3de4b5625836eebde2bf11eb))
+
+### Bug Fixes
+
+* avoid wrong or duplicated rows and split modules by concern ([4745fb6](https://github.com/julioolivares/sheet-to-json/commit/4745fb64ad6f0d9320e245836c635419df35f34a))
+
+## [2.0.0](https://github.com/julioolivares/sheet-to-json/compare/v1.2.0...v2.0.0) (2026-12-31)
+
 ### ⚠ BREAKING CHANGES
 
 * **Node.js 22.2 or later is required.** On Node.js 18 to 22.1, use `sheet-to-json@1.2.0`.
