@@ -2,6 +2,13 @@
 
 ### Features
 
+* add changelog for version 2.1.0 with new features and bug fixes ([14bca93](https://github.com/julioolivares/sheet-to-json/commit/14bca9360029be6d1389a500615d035d7bda1e53))
+* read public files from URLs, add headerRow and warn about repeated columns ([d5fd6bd](https://github.com/julioolivares/sheet-to-json/commit/d5fd6bd7609f8b1558b4bd42164bd12bfa3c677c))
+
+## [2.1.0](https://github.com/julioolivares/sheet-to-json/compare/v2.0.0...v2.1.0) (2026-12-31)
+
+### Features
+
 * Read public files from a URL in `path`, also in the CLI: `https://`, `http://`, `s3://`, `gs://`, `ftp://` and `file://`. The format is detected by the content, so the URL does not need an extension.
 * Read tables that do not start in the first row, with the new `headerRow` option or `-r` in the CLI.
 * Emit the new `warning` event when several columns have the same name, because each row keeps only one of their values. Without a listener, Node.js shows the warning in the console.
