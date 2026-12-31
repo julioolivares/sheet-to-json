@@ -186,6 +186,36 @@ for (const [format, { numbers, fewNumbers }] of Object.entries(files)) {
             assert.equal(rows(), 10)
         })
 
+        for (const [event, position] of [
+            ['a row', 10],
+            ['end', FEW_NUMBERS_COUNT],
+        ] as const) {
+            it(`should not emit ${event} while it is paused, not even just after resume`, async () => {
+                // How many microtasks go by between resume and the next pause
+                const delays = Array.from({ length: 8 }, (_, delay) => delay)
+                const emittedWhilePaused = delays.map(async (delay) => {
+                    const emitted: string[] = []
+                    const { reader, finished } = record({ path: fewNumbers }, async (reader, rows) => {
+                        if (reader.isPaused()) emitted.push(`row ${rows}`)
+                        if (rows !== position) return
+                        reader.pause()
+                        await wait(QUIET)
+                        reader.resume()
+                        for (let i = 0; i < delay; i++) await null
+                        reader.pause()
+                        await wait(QUIET)
+                        reader.resume()
+                    })
+                    reader.on('end', () => {
+                        if (reader.isPaused()) emitted.push('end')
+                    })
+                    await finished()
+                    return emitted
+                })
+                assert.deepEqual(await Promise.all(emittedWhilePaused), delays.map(() => []))
+            })
+        }
+
         it('should process the rows one by one with pause and resume', async () => {
             let active = 0
             let most = 0
@@ -250,6 +280,41 @@ for (const [format, { numbers, fewNumbers }] of Object.entries(files)) {
             })
         }
 
+        it('should emit each row once when start is called again while it reads', async () => {
+            const { events, rows, finished } = record(
+                { path: fewNumbers },
+                (reader) => reader.start(),
+                (reader) => reader.start().start()
+            )
+            await finished()
+            await wait(QUIET)
+            assert.deepEqual(events, ['row', 'end'])
+            assert.equal(rows(), FEW_NUMBERS_COUNT)
+        })
+
+        it('should read the whole file again when start is called after end', async () => {
+            const { reader, events, rows, finished } = record({ path: fewNumbers, maxRows: FEW_NUMBERS_COUNT + 1 })
+            await finished()
+            const endedAgain = new Promise<void>((resolve) => reader.on('end', resolve))
+            reader.start()
+            await inTime(endedAgain, () => 'the second end')
+            assert.deepEqual(events, ['row', 'end', 'row', 'end'])
+            assert.equal(rows(), 2 * FEW_NUMBERS_COUNT)
+        })
+
+        it('should not emit a row after end when a mapper destroys the reader', async () => {
+            let mapped = 0
+            const mapper = (row: object) => {
+                if (++mapped === 3) recorded.reader.destroy()
+                return row
+            }
+            const recorded = record({ path: fewNumbers, mappers: [mapper] })
+            await recorded.finished()
+            await wait(QUIET)
+            assert.deepEqual(recorded.events, ['row', 'end'])
+            assert.equal(recorded.rows(), 2)
+        })
+
         it('should not emit a row after it reaches maxRows, not even with start', async () => {
             const { reader, events, rows, finished } = record({ path: numbers, maxRows: 3 })
             await finished()
@@ -262,6 +327,17 @@ for (const [format, { numbers, fewNumbers }] of Object.entries(files)) {
 }
 
 describe('SheetReader – files', () => {
+    it('should not read from the CSV after it is destroyed', async (t) => {
+        const path = files.CSV.numbers
+        const isClosed = closed(t, path)
+        const read = t.mock.method(fs, 'read')
+        const { reader, events } = record({ path })
+        reader.destroy()
+        await inTime(isClosed, () => 'the file to be closed')
+        assert.equal(read.mock.callCount(), 0)
+        assert.deepEqual(events, ['end'])
+    })
+
     // An .xls is in memory, so its file is already closed when the rows are emitted
     for (const format of ['CSV', 'XLSX'] as const) {
         it(`should close the ${format} when it reaches maxRows, also while it is paused`, async (t) => {
@@ -275,6 +351,17 @@ describe('SheetReader – files', () => {
             reader.resume()
             await finished()
             assert.deepEqual(events, ['row', 'end'])
+        })
+
+        it(`should close the ${format} when it is destroyed while it is paused`, async (t) => {
+            const path = files[format].numbers
+            const isClosed = closed(t, path)
+            const { reader, row } = record({ path }, (reader, rows) => {
+                if (rows === 10) reader.pause()
+            })
+            await row(10)
+            reader.destroy()
+            await inTime(isClosed, () => 'the file to be closed')
         })
     }
 })

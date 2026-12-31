@@ -176,6 +176,45 @@ describe('CLI – CSV stdout', () => {
     })
 })
 
+// ─── CLI – order and odd values of the arguments ────────────
+describe('CLI – order and odd values of the arguments', () => {
+    const ALL_ROWS = 5
+    const countLines = (text: string) => text.trim().split('\n').length
+
+    it('should act on the first of --help, --version or an unknown option', async () => {
+        const version = await run(['--version', '--unknown-flag', '--help'])
+        assert.equal(version.code, 0)
+        assert.match(version.stdout, /^\d+\.\d+\.\d+\n$/)
+
+        const unknown = await run([CSV_PATH, '--unknown-flag', '--version'])
+        assert.equal(unknown.code, 1)
+        assert.equal(unknown.stderr, 'Unknown option: --unknown-flag\n')
+        assert.ok(unknown.stdout.includes('Usage:'))
+    })
+
+    it('should ignore the positional arguments after the path', async () => {
+        for (const args of [[CSV_PATH, 'ignored.csv'], ['-p', CSV_PATH, 'ignored.csv']]) {
+            const { stdout, code } = await run(args)
+            assert.equal(code, 0)
+            assert.equal(countLines(stdout), ALL_ROWS)
+        }
+    })
+
+    it('should read every row when -n is 0 or not a number', async () => {
+        for (const value of ['0', 'abc']) {
+            const { stdout, code } = await run([CSV_PATH, '-n', value])
+            assert.equal(code, 0)
+            assert.equal(countLines(stdout), ALL_ROWS)
+        }
+    })
+
+    it('should print to stdout when -o has no value', async () => {
+        const { stdout, code } = await run([CSV_PATH, '-o'])
+        assert.equal(code, 0)
+        assert.equal(countLines(stdout), ALL_ROWS)
+    })
+})
+
 // ─── CLI – file output ──────────────────────────────────────
 describe('CLI – file output (-o)', () => {
     const OUTPUT = path.resolve('tests', 'fixtures', '_test_output.json')

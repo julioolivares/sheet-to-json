@@ -35,6 +35,10 @@ describe('XLSX – values of the cells', () => {
         ])
     })
 
+    it('should read an empty text as a value, but leave out the empty shared strings', async () => {
+        assert.deepEqual(await cells('empty-texts'), [{ a: { formula: '""', result: '' }, b: '', c: '' }])
+    })
+
     it('should read a text with several formats', async () => {
         assert.deepEqual(await cells('rich-text'), [
             {
@@ -154,6 +158,12 @@ describe('XLSX – damaged files', () => {
         await assert.rejects(readAll(fixture('xlsx/missing-shared-string.xlsx')), /shared string 5/)
         await assert.rejects(readAll(fixture('xlsx/without-shared-strings.xlsx')), /shared strings are missing/)
         await assert.rejects(readAll(fixture('xlsx/wrong-reference.xlsx')), /"ZZZZ1"/)
+    })
+
+    it('should emit an error, and not another text, when the index of a shared string is not valid', async () => {
+        for (const name of ['not-a-number', 'decimal', 'negative', 'over-32-bits']) {
+            await assert.rejects(readAll(fixture(`xlsx/shared-string-${name}.xlsx`)), /shared string .* does not exist/, name)
+        }
     })
 
     it('should emit an error for files that are not Excel, are empty or have a password', async () => {

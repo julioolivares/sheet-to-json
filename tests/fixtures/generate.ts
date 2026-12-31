@@ -127,6 +127,11 @@ const numbersSheet = (count: number) =>
 /** One header and one value. */
 const table = (header: string, value: number) =>
     `<row r="1">${text('A1', header)}</row><row r="2">${number('A2', value)}</row>`
+/** One cell that uses the shared string `index`, in a file that has three. */
+const sharedStringAt = (index: string): Workbook => ({
+    sheets: { S: `<row><c t="s"><v>${index}</v></c></row>` },
+    strings: '<si><t>a</t></si><si><t>b</t></si><si><t>c</t></si>',
+})
 /** Replaces the whole XML of the only sheet. */
 const withSheetXml = (xml: string): Workbook => ({ sheets: { S: '' }, parts: { 'xl/worksheets/sheet1.xml': xml } })
 
@@ -157,6 +162,12 @@ async function writeXlsxFiles(): Promise<void> {
             sheets: { S: `<row>${[0, 1, 2, 3, 4].map((i) => `<c t="s"><v>${i}</v></c>`).join('')}</row>` },
             strings: `<si><t xml:space="preserve">  a\nb </t></si><si><t>&#128512; &amp;amp; &lt;b&gt; ñ</t></si>
                 <si><t>x_x000D__x005F_x0041_</t></si><si><t>東京</t><rPh sb="0" eb="2"><t>トウキョウ</t></rPh></si><si><t/></si>`,
+        },
+        'empty-texts': {
+            sheets: {
+                S: `<row><c t="str"><f>""</f><v></v></c><c t="str"><v></v></c><c t="inlineStr"><is><t></t></is></c><c t="s"><v>0</v></c></row>`,
+            },
+            strings: '<si><t></t></si>',
         },
         'rich-text': {
             sheets: { S: sharedColumn(1) },
@@ -226,6 +237,10 @@ async function writeXlsxFiles(): Promise<void> {
             sheets: { S: '<row><c t="s"><v>5</v></c></row>' },
             strings: '<si><t>a</t></si>',
         },
+        'shared-string-not-a-number': sharedStringAt('abc'),
+        'shared-string-decimal': sharedStringAt('1.5'),
+        'shared-string-negative': sharedStringAt('-1'),
+        'shared-string-over-32-bits': sharedStringAt('4294967296'),
         'without-shared-strings': { sheets: { S: '<row><c t="s"><v>5</v></c></row>' } },
         'wrong-reference': { sheets: { S: '<row><c r="ZZZZ1"><v>1</v></c></row>' } },
     }
