@@ -52,11 +52,58 @@ describe('XLSX – values of the cells', () => {
         ])
     })
 
+    it('should read the italic, underline, strike, outline, superscript, family and charset of a font', async () => {
+        assert.deepEqual(await cells('font-properties'), [
+            {
+                a: {
+                    richText: [
+                        { font: null, text: '10 m' },
+                        { font: { vertAlign: 'superscript', name: 'Calibri', family: 2, charset: 0 }, text: '2' },
+                        { font: { italic: true, underline: true }, text: 'new' },
+                        { font: { strike: true, outline: true }, text: 'old' },
+                    ],
+                },
+            },
+        ])
+    })
+
+    it('should not mark the formats that are turned off', async () => {
+        const [{ a }] = await cells('formats-turned-off')
+        assert.deepEqual(a.richText, [
+            { font: { bold: true, size: 11 }, text: 'bold ' },
+            { font: { size: 11 }, text: 'normal ' },
+            { font: { bold: true, italic: true, underline: true }, text: 'all' },
+        ])
+    })
+
+    it('should read the colors of a font, also those of the theme', async () => {
+        const [{ a }] = await cells('font-colors')
+        assert.deepEqual(a.richText, [
+            { font: { color: { argb: 'FF00FF00' } }, text: 'green ' },
+            { font: { color: { theme: 0 } }, text: 'first ' },
+            { font: { color: { theme: 4 } }, text: 'fifth' },
+        ])
+    })
+
+    it('should leave out the phonetic guides of the texts that are in their cell', async () => {
+        assert.deepEqual(await cells('phonetic-guides-in-cells'), [{ a: '東京', b: '大阪', c: 'next' }])
+    })
+
+    it('should leave out the values that are empty, and not read them as 0 or false', async () => {
+        assert.deepEqual(await cells('empty-values'), [{ a: { formula: 'SUM(1,1)' }, d: 1 }])
+    })
+
     it('should give dates as a serial number, for ExcelUtils', async () => {
         const [{ a, b }] = await cells('dates')
         assert.equal(a, 46024.5)
         assert.equal(b, 46024.5)
         assert.equal(ExcelUtils.excelSerialToDate(a).toISOString(), '2026-01-02T12:00:00.000Z')
+    })
+
+    it('should read dates written as text, without time, without time zone and with one', async () => {
+        const [{ a, b, c, d }] = await cells('iso-dates')
+        assert.deepEqual([a, b, c], [46024, 46024.5, 46024.5])
+        assert.equal(ExcelUtils.excelSerialToDate(d).toISOString(), '2026-01-02T10:00:00.000Z')
     })
 
     it('should read more shared strings than fit in one block, and long texts', async () => {
@@ -79,9 +126,7 @@ describe('XLSX – position of the data', () => {
     })
 
     it('should keep each value under its header when a column has none', async () => {
-        const [row] = await rowsOf(fixture('xlsx/column-without-header.xlsx'))
-        assert.equal(row.id, 1)
-        assert.equal(row.price, 9.5)
+        assert.deepEqual(await rowsOf(fixture('xlsx/column-without-header.xlsx')), [{ id: 1, '': 'note', price: 9.5 }])
     })
 
     it('should keep each value under its header when the table does not start in column A', async () => {
@@ -135,6 +180,10 @@ describe('XLSX – sheets', () => {
 
     it('should count maxRows through all the sheets', async () => {
         assert.deepEqual(await rowsOf(fixture('xlsx/three-sheets.xlsx'), { maxRows: 2 }), [{ a: 1 }, { b: 2 }])
+    })
+
+    it('should find the sheets when the file does not say where its workbook is', async () => {
+        assert.deepEqual(await rowsOf(fixture('xlsx/without-link-to-workbook.xlsx')), [{ a: 1 }])
     })
 
     it('should read files with prefixes in the tags and a byte order mark', async () => {

@@ -1,3 +1,4 @@
+/* node:coverage disable */
 import type { RichTextRun, RichTextValue } from '../cell.interface'
 
 type SharedString = string | RichTextValue
@@ -9,6 +10,7 @@ interface TextBlock {
 }
 
 /** How many texts a block has. The last one can have fewer. */
+/* node:coverage enable */
 const BLOCK_SIZE = 1024
 
 /**
@@ -58,4 +60,5 @@ class SharedStringTable {
   }
 }
 
+/* node:coverage disable */
 export { SharedStringTable }

@@ -1,15 +1,15 @@
-import type { Worksheet } from '../worksheet.interface'
 import { readSharedStrings } from './sharedStrings'
 import { readWorkbook } from './workbook'
 import { readWorksheet } from './worksheet'
-import { ZipArchive } from './zip'
+import { ZipArchive, type ZipFileInput } from './zip'
+import type { Worksheet } from '../worksheet.interface'
 
 /**
  * Yields the worksheets of an .xlsx in the order of the workbook, or only the one called `sheetName`. The rows of each
- * one are read from the file as they are consumed, and without temporary files.
+ * one are read from the file as they are consumed.
  */
-async function* readXlsx(filePath: string, sheetName?: string): AsyncGenerator<Worksheet> {
-  const zip = await ZipArchive.open(filePath)
+async function* readXlsx(file: ZipFileInput, sheetName?: string): AsyncGenerator<Worksheet> {
+  const zip = await ZipArchive.open(file)
   try {
     const { sheets, sharedStringsPartPath } = await readWorkbook(zip)
     const selectedSheets = sheets.filter(({ name }) => !sheetName || name === sheetName)
@@ -29,4 +29,5 @@ async function* readXlsx(filePath: string, sheetName?: string): AsyncGenerator<W
   }
 }
 
+/* node:coverage disable */
 export { readXlsx }

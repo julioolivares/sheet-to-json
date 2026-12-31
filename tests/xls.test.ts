@@ -71,10 +71,22 @@ describe('XLS', () => {
         assert.ok(rows < NUMBERS_COUNT, `destroy() had no effect until the last row (${rows})`)
     })
 
+    it('should accept a formula whose result cannot be read and an unknown error', async () => {
+        const [{ formula, error }] = await rowsOf(fixture('xls/unknown-values.xls'))
+        assert.deepEqual(Object.keys(formula), ['formula'])
+        assert.deepEqual(error, { error: '#ERROR!' })
+    })
+
     it('should emit an error when the file is cut short', async () => {
         for (const percent of [10, 50, 90]) {
             await assert.rejects(readAll(fixture(`xls/cut-at-${percent}-percent.xls`)), /damaged/)
         }
+    })
+
+    it('should emit an error with the reason when a number is cut short', async () => {
+        await assert.rejects(readAll(fixture('xls/short-number.xls')), {
+            message: 'The Excel file is damaged or has a password: XLS Xnum Buffer underflow',
+        })
     })
 })
 

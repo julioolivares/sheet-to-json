@@ -72,4 +72,5 @@ async function readWorkbook(zip: ZipArchive): Promise<Workbook> {
   }
 }
 
+/* node:coverage disable */
 export { readWorkbook }

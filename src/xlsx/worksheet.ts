@@ -1,6 +1,8 @@
+/* node:coverage disable */
 import type { Readable } from 'node:stream'
 import type { CellValue, FormulaValue } from '../cell.interface'
 import type { WorksheetRow } from '../worksheet.interface'
+/* node:coverage enable */
 import { columnIndexOf, parseCellValue } from './cell'
 import type { SharedStringTable } from './sharedStringTable'
 import { parseXml } from './xml'
@@ -100,4 +102,5 @@ async function* readWorksheet(
   }
 }
 
+/* node:coverage disable */
 export { readWorksheet }
