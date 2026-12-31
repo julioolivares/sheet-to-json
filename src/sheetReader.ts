@@ -4,6 +4,7 @@ import { basename } from 'node:path'
 import { readCsvRows } from './csv'
 import type { Events } from './Events.interface'
 import { readExcelFile } from './excel'
+import type { RowFilter } from './filter.interface'
 import type { RowMapper } from './mapper.interface'
 import type { ReaderOptions } from './readerOptions.interface'
 import { toHeaders, toRowObject } from './rowObject'
@@ -33,6 +34,7 @@ class SheetReader extends EventEmitter {
   private readonly maxRows?: number
   private readonly sheetName?: string
   private readonly mappers?: RowMapper[]
+  private readonly filters?: RowFilter[]
 
   /** Only for a CSV: an Excel file is closed by its own reader. */
   private csvStream?: ReadStream
@@ -60,6 +62,7 @@ class SheetReader extends EventEmitter {
     maxRows,
     sheetName,
     mappers,
+    filters,
   }: ReaderOptions) {
     super()
     assertFileExists(path)
@@ -72,6 +75,7 @@ class SheetReader extends EventEmitter {
     this.maxRows = maxRows
     this.sheetName = sheetName
     this.mappers = mappers
+    this.filters = filters
   }
 
   /**
@@ -178,6 +182,7 @@ class SheetReader extends EventEmitter {
 
     for await (const { name: sheetName, rows } of worksheets) {
       const mapper = this.mappers?.[sheetIndex]
+      const filter = this.filters?.[sheetIndex]
       let headers = this.headers?.[sheetIndex]
       sheetIndex++
 
@@ -190,8 +195,10 @@ class SheetReader extends EventEmitter {
           if (rowNumber === 1 && !this.includeFirstRow) continue
 
           const rowObject = toRowObject(values, headers)
+          if (filter && !filter(rowObject)) continue
+
           const row = mapper ? mapper(rowObject) : rowObject
-          // The mapper can destroy the reader, and no row can come after 'end'
+          // The filter or the mapper can destroy the reader, and no row can come after 'end'
           if (this.destroyed) return
 
           this.emitRow({ row, sheetName, rowNumber })

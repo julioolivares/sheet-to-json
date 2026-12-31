@@ -1,7 +1,7 @@
 import type { ReaderOptions } from '../readerOptions.interface'
 
-/** The mappers are functions, so no argument can give them. */
-interface ConvertOptions extends Omit<ReaderOptions, 'mappers'> {
+/** The mappers and the filters are functions, so no argument can give them. */
+interface ConvertOptions extends Omit<ReaderOptions, 'mappers' | 'filters'> {
   /** The file for the rows. Without it, they go to stdout. */
   output?: string
 }

@@ -6,8 +6,8 @@ A streaming library that converts Excel (.xlsx, .xls) and CSV files into JSON ob
 
 - [📦 Installation](#-installation)
 - [🔌 API](#-api)
-- [💻 CLI](#-cli)
 - [🚀 Usage examples](#-usage-examples)
+- [💻 CLI](#-cli)
 - [🧩 Node.js compatibility](#-nodejs-compatibility)
 - [📄 License](#-license)
 
@@ -57,6 +57,7 @@ Creates a streaming reader for the given file and returns a `SheetReader` instan
 | `maxRows`         | `number`         | —         | Stop reading after emitting this many data rows.                                                                                             |
 | `sheetName`       | `string`         | —         | Read only the sheet with this name (Excel only). If omitted, all sheets are read.                                                            |
 | `mappers`         | `Function[]`     | —         | Optional row transformers that reshape each emitted row. For CSV, the first mapper is used. For Excel, each mapper matches a sheet by index. |
+| `filters`         | `Function[]`     | —         | Optional functions that return `false` for the rows that must not be emitted. They match the sheets in the same way as `mappers`.            |
 
 **Returns** a `SheetReader` (extends `EventEmitter`) with these methods and events:
 
@@ -99,60 +100,6 @@ ExcelUtils.excelSerialToDate(44927) // → 2023-01-01T00:00:00.000Z
 - **`RowEvent`** — Signature of the `'row'` event listener: `(params: { row: object; sheetName: string; rowNumber: number }) => void`
 - **`EndEvent`** — Signature of the `'end'` event listener: `() => void`
 - **`ErrorEvent`** — Signature of the `'error'` event listener: `(error: Error) => void`
-
----
-
-## 💻 CLI
-
-Once installed (globally or via `npx`), you can convert files straight from the terminal.
-
-```
-sheet-to-json <file> [options]
-```
-
-### Options
-
-| Flag | Alias             | Description                                                            |
-| ---- | ----------------- | ---------------------------------------------------------------------- |
-| `-p` | `--path`          | Path to the file. Can also be passed as the first positional argument. |
-| `-e` | `--encoding`      | File encoding (default: `utf-8`).                                      |
-| `-d` | `--delimiter`     | Character between the fields, such as `";"` or `"\t"` (CSV only).      |
-| `-h` | `--headers`       | Comma-separated list of header names (e.g. `"id,name,email"`).         |
-| `-i` | `--include-first` | Include the first row as data. Without `-h`, it also gives the keys.   |
-| `-n` | `--number-rows`   | Maximum number of rows to read.                                        |
-| `-s` | `--sheet-name`    | Read only the sheet with this name (Excel only).                       |
-| `-o` | `--output`        | Write output to a `.json` file instead of stdout.                      |
-|      | `--help`          | Show the help message.                                                 |
-|      | `--version`       | Print the package version.                                             |
-
-### Examples
-
-```bash
-# Stream a CSV to stdout (one JSON object per line)
-sheet-to-json data.csv
-
-# Convert an Excel file and save the result
-sheet-to-json -p report.xlsx -o report.json
-
-# Use custom headers and include the first row as data
-sheet-to-json data.csv -h "id,name,email" -i
-
-# Read a CSV separated by semicolons
-sheet-to-json data.csv -d ";"
-
-# Read only the first 100 rows
-sheet-to-json data.csv -n 100
-
-# Read a specific sheet from an Excel file
-sheet-to-json report.xlsx -s "Data sheet" -o data.json
-
-# Combine options
-sheet-to-json data.csv -h "id,name,email" -i -n 500 -o output.json
-```
-
-When `-o` is omitted, each row is printed to stdout as a single JSON line — this makes it easy to pipe into other tools like `jq`, `grep`, or another script.
-
-Press `Ctrl+C` at any time to stop reading gracefully.
 
 ---
 
@@ -278,6 +225,26 @@ reader.on('row', ({ row }) => {
 reader.start()
 ```
 
+### Skip rows with `filters`
+
+Use a filter to emit only the rows your app needs. Return `true` to emit the row. With `false`, or any other falsy value, the row is skipped.
+
+```ts
+const reader = sheetToJson({
+  path: './users.csv',
+  filters: [(row: { name: string; city: string }): boolean => row.city === 'London'],
+})
+
+reader.on('row', ({ row }) => {
+  // only the users of London
+  console.log(row)
+})
+
+reader.start()
+```
+
+The filter receives the original row, before the mapper transforms it. The skipped rows do not count for `maxRows`, and `rowNumber` is still the position of the row in the file.
+
 ### Convert Excel serial dates
 
 ```ts
@@ -286,6 +253,60 @@ import { ExcelUtils } from 'sheet-to-json'
 const date = ExcelUtils.excelSerialToDate(44927)
 console.log(date.toISOString()) // "2023-01-01T00:00:00.000Z"
 ```
+
+---
+
+## 💻 CLI
+
+Once installed (globally or via `npx`), you can convert files straight from the terminal.
+
+```
+sheet-to-json <file> [options]
+```
+
+### Options
+
+| Flag | Alias             | Description                                                            |
+| ---- | ----------------- | ---------------------------------------------------------------------- |
+| `-p` | `--path`          | Path to the file. Can also be passed as the first positional argument. |
+| `-e` | `--encoding`      | File encoding (default: `utf-8`).                                      |
+| `-d` | `--delimiter`     | Character between the fields, such as `";"` or `"\t"` (CSV only).      |
+| `-h` | `--headers`       | Comma-separated list of header names (e.g. `"id,name,email"`).         |
+| `-i` | `--include-first` | Include the first row as data. Without `-h`, it also gives the keys.   |
+| `-n` | `--number-rows`   | Maximum number of rows to read.                                        |
+| `-s` | `--sheet-name`    | Read only the sheet with this name (Excel only).                       |
+| `-o` | `--output`        | Write output to a `.json` file instead of stdout.                      |
+|      | `--help`          | Show the help message.                                                 |
+|      | `--version`       | Print the package version.                                             |
+
+### Examples
+
+```bash
+# Stream a CSV to stdout (one JSON object per line)
+sheet-to-json data.csv
+
+# Convert an Excel file and save the result
+sheet-to-json -p report.xlsx -o report.json
+
+# Use custom headers and include the first row as data
+sheet-to-json data.csv -h "id,name,email" -i
+
+# Read a CSV separated by semicolons
+sheet-to-json data.csv -d ";"
+
+# Read only the first 100 rows
+sheet-to-json data.csv -n 100
+
+# Read a specific sheet from an Excel file
+sheet-to-json report.xlsx -s "Data sheet" -o data.json
+
+# Combine options
+sheet-to-json data.csv -h "id,name,email" -i -n 500 -o output.json
+```
+
+When `-o` is omitted, each row is printed to stdout as a single JSON line — this makes it easy to pipe into other tools like `jq`, `grep`, or another script.
+
+Press `Ctrl+C` at any time to stop reading gracefully.
 
 ---
 
@@ -305,6 +326,7 @@ Version 1.2.0 has these limitations, which later versions do not have:
 - With some `.xlsx` files that have several sheets, it can miss rows or give `{ sharedString: 2 }` in place of a text.
 - It splits a CSV row when a quoted field contains a line break.
 - It has no `delimiter` option, so a CSV file must be separated by commas.
+- It has no `filters` option.
 
 ---
 

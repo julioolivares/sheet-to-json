@@ -127,6 +127,69 @@ describe('sheetToJson – CSV', () => {
         assert.equal(firstRow.value, 'Alice')
         assert.ok(!('name' in firstRow))
     })
+
+    it('should emit only the CSV rows that the first filter accepts', async () => {
+        const reader = sheetToJson({
+            path: CSV_PATH,
+            filters: [(row: { name: string }) => row.name !== 'Alice', () => false],
+        })
+        const rows = await collect(reader)
+
+        assert.equal(rows.length, 4)
+        assert.deepEqual(rows[0], {
+            row: { name: 'Bob', age: '25', city: 'London' },
+            sheetName: 'sample.csv',
+            rowNumber: 3,
+        })
+    })
+
+    it('should not emit a row when the filter returns a falsy value', async () => {
+        for (const value of [false, undefined, null, 0, '', NaN]) {
+            const reader = sheetToJson({ path: CSV_PATH, filters: [() => value as boolean] })
+            assert.deepEqual(await collect(reader), [], `with ${value}`)
+        }
+    })
+
+    it('should give the original row to the filter, and only the accepted rows to the mapper', async () => {
+        const mapped: string[] = []
+        const reader = sheetToJson({
+            path: CSV_PATH,
+            filters: [(row: { name: string }) => row.name === 'Bob'],
+            mappers: [
+                (row: { name: string }) => {
+                    mapped.push(row.name)
+                    return { fullName: row.name.toUpperCase() }
+                },
+            ],
+        })
+        const rows = await collect(reader)
+
+        assert.deepEqual(rows.map(({ row }) => row), [{ fullName: 'BOB' }])
+        assert.deepEqual(mapped, ['Bob'])
+    })
+
+    it('should not count the rows that the filter rejects for maxRows', async () => {
+        const reader = sheetToJson({
+            path: CSV_PATH,
+            maxRows: 2,
+            filters: [(row: { name: string }) => row.name !== 'Alice'],
+        })
+        const rows = await collect(reader)
+
+        assert.deepEqual(rows.map(({ rowNumber }) => rowNumber), [3, 4])
+    })
+
+    it('should also filter the first row when includeFirstRow is true', async () => {
+        const reader = sheetToJson({
+            path: CSV_PATH,
+            includeFirstRow: true,
+            filters: [(row: { name: string }) => row.name !== 'name'],
+        })
+        const rows = await collect(reader)
+
+        assert.equal(rows.length, 5)
+        assert.deepEqual(rows[0].row, { name: 'Alice', age: '30', city: 'New York' })
+    })
 })
 
 // ─── sheetToJson – XLSX ─────────────────────────────────────

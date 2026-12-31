@@ -48,6 +48,10 @@ describe('XLS', () => {
             { z: 4 },
         ])
         assert.deepEqual(await rowsOf(file, { mappers: [({ a }) => a, ({ c }) => c * 10] }), [1, 2, 30, 40])
+        assert.deepEqual(await rowsOf(file, { filters: [({ a }) => a > 1, ({ c }) => c < 4] }), [
+            { a: 2, b: 'x' },
+            { c: 3 },
+        ])
     })
 
     it('should let the rest of the program run while it emits the rows', async () => {

@@ -124,6 +124,15 @@ describe('XLSX – sheets', () => {
         ])
     })
 
+    it('should use the filter of each sheet, and emit all the rows of a sheet without one', async () => {
+        const file = path.join(FIXTURES, 'mapper-multi-sheet.xlsx')
+        const users = { id: 1, name: 'Alice' }
+        const stock = { sku: 'ABC', qty: 8 }
+        assert.deepEqual(await rowsOf(file), [users, stock])
+        assert.deepEqual(await rowsOf(file, { filters: [({ id }) => id === 1, ({ qty }) => qty > 8] }), [users])
+        assert.deepEqual(await rowsOf(file, { filters: [({ id }) => id !== 1] }), [stock])
+    })
+
     it('should count maxRows through all the sheets', async () => {
         assert.deepEqual(await rowsOf(fixture('xlsx/three-sheets.xlsx'), { maxRows: 2 }), [{ a: 1 }, { b: 2 }])
     })
