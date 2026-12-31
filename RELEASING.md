@@ -8,9 +8,9 @@ The examples publish version 2.1.0. Use your own version instead.
 
 `CHANGELOG.md` is written by [conventional-changelog](https://github.com/conventional-changelog/conventional-changelog). It reads the commits since the tag of the last version and adds a section with them at the top of the file. It needs two packages:
 
-| Package                                      | What it does                                                                                                                                |
-| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
-| `conventional-changelog`                     | The command. It reads the commits and the tags of Git, and writes the file.                                                                 |
+| Package | What it does |
+| --- | --- |
+| `conventional-changelog` | The command. It reads the commits and the tags of Git, and writes the file. |
 | `conventional-changelog-conventionalcommits` | The rules, called a preset. They follow [Conventional Commits](https://www.conventionalcommits.org), and decide the section of each commit. |
 
 Both are development dependencies, so the people who install `sheet-to-json` do not download them.
@@ -24,7 +24,11 @@ You do not have to run it. `npm version` runs the script `version` of `package.j
 - `-p conventionalcommits` chooses the preset.
 - `git add` includes the file in the commit of the version.
 
-To see the result without writing the file, add `-u --stdout`, as in step 5.
+To see the result without writing the file:
+
+```bash
+pnpm conventional-changelog -p conventionalcommits -u --stdout
+```
 
 > Do not use the option `-r 0`. It writes the whole file again from the commits, so the notes written by hand are lost.
 
@@ -32,12 +36,12 @@ To see the result without writing the file, add `-u --stdout`, as in step 5.
 
 The changelog is made from the first line of each commit since the last version, so write it for the people who use the package. Make one commit for each change.
 
-| Commit                                                              | In the changelog | Version |
-| ------------------------------------------------------------------- | ---------------- | ------- |
-| `fix: ...`                                                          | Bug Fixes        | `patch` |
-| `feat: ...`                                                         | Features         | `minor` |
+| Commit | In the changelog | Version |
+| --- | --- | --- |
+| `fix: ...` | Bug Fixes | `patch` |
+| `feat: ...` | Features | `minor` |
 | `feat!: ...`, with `BREAKING CHANGE: ...` at the end of the message | Breaking changes | `major` |
-| `test: ...`, `ci: ...`, `doc: ...`, `chore: ...`                    | Not included     | —       |
+| `test: ...`, `ci: ...`, `doc: ...`, `chore: ...` | Not included | — |
 
 An example of a breaking change:
 
@@ -54,52 +58,33 @@ BREAKING CHANGE: Node.js 22 is not supported. Use version 2.x with it.
 ```bash
 git switch main
 git pull
-git status --short
 ```
 
-The last command must print nothing. `pnpm publish` stops if there are changes without a commit or new files that Git does not ignore.
+Check that the tests of the last commit passed in [GitHub Actions](https://github.com/julioolivares/sheet-to-json/actions).
 
-Check also that the tests of the last commit passed in [GitHub Actions](https://github.com/julioolivares/sheet-to-json/actions).
-
-### 2. Check your npm account
+### 2. Check that everything is ready
 
 ```bash
-npm whoami
+pnpm release:check
 ```
 
-If it gives an error, use `npm login`.
+It stops at the first problem, and says what it is. It does not change the version, and it does not publish or push anything.
 
-### 3. Build and test from zero
+| Check | What it does |
+| --- | --- |
+| Git | Looks for the branch `main`, equal to the one in GitHub and without changes or new files. |
+| npm account | Looks for your session in npm. If there is none, use `npm login`. |
+| Dependencies | Installs the versions of `pnpm-lock.yaml`. |
+| Changelog | Looks for something new since the last version. |
+| Build | Deletes `dist` and builds it from zero, because everything in that folder is published. |
+| Files of the package | Looks for the files that the package needs, and for others that it must not have. |
+| Tests | Runs all the tests, and the one of the memory with the large file. |
 
-Delete `dist` first. Everything in that folder is published, also the files of older builds.
+At the end, it shows the notes of the new version and the command for the next step. The command depends on the commits: `major` with breaking changes, `minor` with features, and `patch` with only fixes.
 
-```bash
-rm -r dist
-pnpm install --frozen-lockfile
-pnpm build
-pnpm test
-node tests/large-xlsx-memory.mjs
-```
+### 3. Create the version
 
-### 4. Check the files of the package
-
-```bash
-npm pack --dry-run
-```
-
-It must list `dist`, `README.md`, `LICENSE` and `package.json`, without `dist/run.mjs` or `.map` files.
-
-> Do not use `pnpm publish --dry-run` or `npm publish --dry-run` for this. They also run `postpublish`, which pushes to GitHub.
-
-### 5. Preview the changelog
-
-```bash
-pnpm conventional-changelog -p conventionalcommits -u --stdout
-```
-
-The first section, `Unreleased`, is the new one. It says which type of version you need: `major` with breaking changes, `minor` with features, and `patch` with only fixes.
-
-### 6. Create the version
+Use the command of the step before, for example:
 
 ```bash
 npm version minor
@@ -107,13 +92,9 @@ npm version minor
 
 It changes the version in `package.json`, adds the new section to `CHANGELOG.md`, and creates the commit `2.1.0` and the tag `v2.1.0`. Nothing is published or pushed yet.
 
-To write the notes by hand, as in 2.0.0, add the section at the top of `CHANGELOG.md` and commit it. Then skip the automatic one:
+To write the notes by hand, as in 2.0.0, add the section at the top of `CHANGELOG.md` and commit it before step 1. The check finds it, and gives you a command with `--ignore-scripts`, which skips the automatic section.
 
-```bash
-npm version major --ignore-scripts
-```
-
-### 7. Publish
+### 4. Publish
 
 ```bash
 pnpm publish
@@ -123,14 +104,16 @@ It builds the library, publishes it to npm, and pushes the commit and the tag to
 
 > Use `pnpm`, not `npm`. `npm publish` does not run the script `prepublish`, so it would publish the `dist` that you have, without building it.
 
-### 8. Check the published version
+> Do not use `--dry-run` to try it. It also runs `postpublish`, which pushes to GitHub. To see the files of the package, use `npm pack --dry-run`.
+
+### 5. Check the published version
 
 ```bash
 npm view sheet-to-json version
 npx sheet-to-json@latest --version
 ```
 
-### 9. Create the release in GitHub
+### 6. Create the release in GitHub
 
 1. Open [a new release](https://github.com/julioolivares/sheet-to-json/releases/new) and choose the tag `v2.1.0`.
 2. Use `2.1.0` as the title.
@@ -139,14 +122,14 @@ npx sheet-to-json@latest --version
 
 ## If something goes wrong
 
-**The version is wrong, and it is not published yet.** Delete the tag and the commit, which are only in your computer, and go back to step 5:
+**The version is wrong, and it is not published yet.** Delete the tag and the commit, which are only in your computer, and go back to step 2:
 
 ```bash
 git tag -d v2.1.0
 git reset --keep HEAD~1
 ```
 
-**`pnpm publish` failed before publishing.** If you do not have to change any file, for example because you were not logged in, run it again without repeating step 6. If you have to, delete the tag and the commit as above, make the change, and start again.
+**`pnpm publish` failed before publishing.** If you do not have to change any file, for example because you were not logged in, run it again without repeating step 3. If you have to, delete the tag and the commit as above, make the change, and start again.
 
 **It is published in npm, but the push failed.** Do not publish again. Push the commit and the tag:
 
@@ -174,7 +157,7 @@ The workflow would run after each merge to `main`:
 3. Build the library and publish it to npm.
 4. Create the tag and the release in GitHub, with the section of `CHANGELOG.md` as its notes.
 
-A merge would publish only when it changes the version, so you still decide when to make a release. Steps 6 to 9 would become a pull request with the new version:
+A merge would publish only when it changes the version, so you still decide when to make a release. Steps 3 to 6 would become a pull request with the new version:
 
 ```bash
 git switch -c release-2.1.0

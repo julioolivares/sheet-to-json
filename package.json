@@ -19,11 +19,12 @@
     "test:coverage": "tsx --test --experimental-test-coverage tests/**/*.test.ts",
     "prettier": "prettier --write ./src/**/*.ts",
     "dev": "tsx --watch src/run.ts",
-    "build": "rollup -c rollup.config.js --environment NODE_ENV:production",
+    "build": "rollup -c rollup.config.js --environment NODE_ENV:production --forceExit",
     "build:dev": "rollup -c rollup.config.js --environment NODE_ENV:development",
     "prepublish": "pnpm build",
     "postpublish": "git push --follow-tags",
-    "version": "conventional-changelog -p conventionalcommits && git add CHANGELOG.md"
+    "version": "conventional-changelog -p conventionalcommits && git add CHANGELOG.md",
+    "release:check": "node scripts/check-release.mjs"
   },
   "keywords": [
     "sheet-to-json",
