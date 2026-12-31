@@ -8,6 +8,7 @@ A streaming library that converts Excel (.xlsx, .xls) and CSV files into JSON ob
 - [🔌 API](#-api)
 - [💻 CLI](#-cli)
 - [🚀 Usage examples](#-usage-examples)
+- [🧩 Node.js compatibility](#-nodejs-compatibility)
 - [📄 License](#-license)
 
 ## 📦 Installation
@@ -30,7 +31,7 @@ pnpm add -g sheet-to-json
 
 After a global install, the `sheet-to-json` command is available everywhere in your terminal.
 
-> **Requires Node.js 22.2 or later.**
+> **Requires Node.js 22.2 or later.** For older versions, see [Node.js compatibility](#-nodejs-compatibility).
 
 ---
 
@@ -59,16 +60,16 @@ Creates a streaming reader for the given file and returns a `SheetReader` instan
 
 **Returns** a `SheetReader` (extends `EventEmitter`) with these methods and events:
 
-| Method / Event  | Description                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------- |
-| `.start()`      | Begins reading the file. You must register at least a `'row'` listener before calling this. |
-| `.pause()`      | Pauses reading (useful for back-pressure).                                                  |
-| `.resume()`     | Resumes reading after a pause.                                                              |
-| `.isPaused()`   | Returns `true` if the reader is currently paused.                                           |
-| `.destroy()`    | Stops reading and cleans up the underlying stream.                                          |
-| `'row'` event   | Fired for each row. Receives `{ row, sheetName, rowNumber }`.                               |
-| `'end'` event   | Fired when reading is complete.                                                             |
-| `'error'` event | Fired on any read error. Receives the `Error` object.                                       |
+| Method / Event  | Description                                                                                                                                              |
+| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `.start()`      | Begins reading the file. You must register at least a `'row'` listener before calling this. While the file is being read, calling it again does nothing. |
+| `.pause()`      | Pauses reading (useful for back-pressure). `'end'` also waits until the reader is resumed.                                                               |
+| `.resume()`     | Resumes reading after a pause.                                                                                                                           |
+| `.isPaused()`   | Returns `true` if the reader is currently paused.                                                                                                        |
+| `.destroy()`    | Stops reading and cleans up the underlying stream.                                                                                                       |
+| `'row'` event   | Fired for each row. Receives `{ row, sheetName, rowNumber }`.                                                                                            |
+| `'end'` event   | Fired when reading is complete.                                                                                                                          |
+| `'error'` event | Fired on any read error. Receives the `Error` object.                                                                                                    |
 
 ### Values of the cells
 
@@ -285,6 +286,25 @@ import { ExcelUtils } from 'sheet-to-json'
 const date = ExcelUtils.excelSerialToDate(44927)
 console.log(date.toISOString()) // "2023-01-01T00:00:00.000Z"
 ```
+
+---
+
+## 🧩 Node.js compatibility
+
+The latest version needs Node.js 22.2 or later. On an older Node.js, install version 1.2.0:
+
+| Node.js       | Compatible version of `sheet-to-json` | Install                           |
+| ------------- | ------------------------------------- | --------------------------------- |
+| 22.2 or later | Later than 1.2.0 (latest)             | `npm install sheet-to-json`       |
+| 18.0 to 22.1  | 1.2.0                                 | `npm install sheet-to-json@1.2.0` |
+| Older than 18 | Not supported                         | —                                 |
+
+Version 1.2.0 has these limitations, which later versions do not have:
+
+- It does not read `.xls` files.
+- With some `.xlsx` files that have several sheets, it can miss rows or give `{ sharedString: 2 }` in place of a text.
+- It splits a CSV row when a quoted field contains a line break.
+- It has no `delimiter` option, so a CSV file must be separated by commas.
 
 ---
 
