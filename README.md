@@ -47,43 +47,43 @@ import { sheetToJson, ExcelUtils, RowEvent, EndEvent, ErrorEvent } from 'sheet-t
 
 Creates a streaming reader for the given file and returns a `SheetReader` instance.
 
-| Parameter         | Type             | Default   | Description                                                                                                                                  |
-| ----------------- | ---------------- | --------- | -------------------------------------------------------------------------------------------------------------------------------------------- |
-| `path`            | `string`         | —         | **(required)** Path to a `.csv`, `.xlsx` or `.xls` file.                                                                                            |
-| `encoding`        | `BufferEncoding` | `'utf-8'` | Character encoding (CSV only).                                                                                                               |
-| `delimiter`       | `string`         | `','`     | Character between the fields, such as `';'` or `'\t'` (CSV only).                                                                            |
-| `headers`         | `string[][]`     | —         | Custom header names. If omitted, the first row of each sheet is used as keys.                                                                |
-| `includeFirstRow` | `boolean`        | `false`   | When `true`, the first row is also emitted as data. It is still used as keys, unless `headers` is given.                                     |
-| `maxRows`         | `number`         | —         | Stop reading after emitting this many data rows.                                                                                             |
-| `sheetName`       | `string`         | —         | Read only the sheet with this name (Excel only). If omitted, all sheets are read.                                                            |
-| `mappers`         | `Function[]`     | —         | Optional row transformers that reshape each emitted row. For CSV, the first mapper is used. For Excel, each mapper matches a sheet by index. |
-| `filters`         | `Function[]`     | —         | Optional functions that return `false` for the rows that must not be emitted. They match the sheets in the same way as `mappers`.            |
+| Parameter | Type | Default | Description |
+| --- | --- | --- | --- |
+| `path` | `string` | — | **(required)** Path to a `.csv`, `.xlsx` or `.xls` file. |
+| `encoding` | `BufferEncoding` | `'utf-8'` | Character encoding (CSV only). |
+| `delimiter` | `string` | `','` | Character between the fields, such as `';'` or `'\t'` (CSV only). |
+| `headers` | `string[][]` | — | Custom header names. If omitted, the first row of each sheet is used as keys. |
+| `includeFirstRow` | `boolean` | `false` | When `true`, the first row is also emitted as data. It is still used as keys, unless `headers` is given. |
+| `maxRows` | `number` | — | Stop reading after emitting this many data rows. |
+| `sheetName` | `string` | — | Read only the sheet with this name (Excel only). If omitted, all sheets are read. |
+| `mappers` | `Function[]` | — | Optional row transformers that reshape each emitted row. For CSV, the first mapper is used. For Excel, each mapper matches a sheet by index. |
+| `filters` | `Function[]` | — | Optional functions that return `false` for the rows that must not be emitted. They match the sheets in the same way as `mappers`. |
 
 **Returns** a `SheetReader` (extends `EventEmitter`) with these methods and events:
 
-| Method / Event  | Description                                                                                                                                              |
-| --------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.start()`      | Begins reading the file. You must register at least a `'row'` listener before calling this. While the file is being read, calling it again does nothing. |
-| `.pause()`      | Pauses reading (useful for back-pressure). `'end'` also waits until the reader is resumed.                                                               |
-| `.resume()`     | Resumes reading after a pause.                                                                                                                           |
-| `.isPaused()`   | Returns `true` if the reader is currently paused.                                                                                                        |
-| `.destroy()`    | Stops reading and cleans up the underlying stream.                                                                                                       |
-| `'row'` event   | Fired for each row. Receives `{ row, sheetName, rowNumber }`.                                                                                            |
-| `'end'` event   | Fired when reading is complete.                                                                                                                          |
-| `'error'` event | Fired on any read error. Receives the `Error` object.                                                                                                    |
+| Method / Event | Description |
+| --- | --- |
+| `.start()` | Begins reading the file. You must register at least a `'row'` listener before calling this. While the file is being read, calling it again does nothing. |
+| `.pause()` | Pauses reading (useful for back-pressure). `'end'` also waits until the reader is resumed. |
+| `.resume()` | Resumes reading after a pause. |
+| `.isPaused()` | Returns `true` if the reader is currently paused. |
+| `.destroy()` | Stops reading and cleans up the underlying stream. |
+| `'row'` event | Fired for each row. Receives `{ row, sheetName, rowNumber }`. |
+| `'end'` event | Fired when reading is complete. |
+| `'error'` event | Fired on any read error. Receives the `Error` object. |
 
 ### Values of the cells
 
 All the values of a CSV are strings. In an Excel file they depend on the cell:
 
-| Cell                      | Value                                                                                  |
-| ------------------------- | -------------------------------------------------------------------------------------- |
-| Text, number, true/false  | `string`, `number`, `boolean`                                                          |
-| Date                      | `number`: the serial number of Excel. Use `ExcelUtils.excelSerialToDate` to convert it |
-| Formula                   | `{ formula, result }`. In `.xlsx`, the cells that were filled down have `formula: ''`  |
-| Error                     | `{ error: '#N/A' }`                                                                    |
-| Text with several formats | `{ richText: [{ font, text }] }` (only `.xlsx`)                                        |
-| Empty                     | The key is not in the row                                                              |
+| Cell | Value |
+| --- | --- |
+| Text, number, true/false | `string`, `number`, `boolean` |
+| Date | `number`: the serial number of Excel. Use `ExcelUtils.excelSerialToDate` to convert it |
+| Formula | `{ formula, result }`. In `.xlsx`, the cells that were filled down have `formula: ''` |
+| Error | `{ error: '#N/A' }` |
+| Text with several formats | `{ richText: [{ font, text }] }` (only `.xlsx`) |
+| Empty | The key is not in the row |
 
 > `.xlsx` and `.csv` files are streamed. The `.xls` format cannot be streamed, so those files are loaded into memory. They have 65,536 rows per sheet at most.
 
@@ -266,18 +266,18 @@ sheet-to-json <file> [options]
 
 ### Options
 
-| Flag | Alias             | Description                                                            |
-| ---- | ----------------- | ---------------------------------------------------------------------- |
-| `-p` | `--path`          | Path to the file. Can also be passed as the first positional argument. |
-| `-e` | `--encoding`      | File encoding (default: `utf-8`).                                      |
-| `-d` | `--delimiter`     | Character between the fields, such as `";"` or `"\t"` (CSV only).      |
-| `-h` | `--headers`       | Comma-separated list of header names (e.g. `"id,name,email"`).         |
-| `-i` | `--include-first` | Include the first row as data. Without `-h`, it also gives the keys.   |
-| `-n` | `--number-rows`   | Maximum number of rows to read.                                        |
-| `-s` | `--sheet-name`    | Read only the sheet with this name (Excel only).                       |
-| `-o` | `--output`        | Write output to a `.json` file instead of stdout.                      |
-|      | `--help`          | Show the help message.                                                 |
-|      | `--version`       | Print the package version.                                             |
+| Flag | Alias | Description |
+| --- | --- | --- |
+| `-p` | `--path` | Path to the file. Can also be passed as the first positional argument. |
+| `-e` | `--encoding` | File encoding (default: `utf-8`). |
+| `-d` | `--delimiter` | Character between the fields, such as `";"` or `"\t"` (CSV only). |
+| `-h` | `--headers` | Comma-separated list of header names (e.g. `"id,name,email"`). |
+| `-i` | `--include-first` | Include the first row as data. Without `-h`, it also gives the keys. |
+| `-n` | `--number-rows` | Maximum number of rows to read. |
+| `-s` | `--sheet-name` | Read only the sheet with this name (Excel only). |
+| `-o` | `--output` | Write output to a `.json` file instead of stdout. |
+| | `--help` | Show the help message. |
+| | `--version` | Print the package version. |
 
 ### Examples
 
@@ -314,11 +314,11 @@ Press `Ctrl+C` at any time to stop reading gracefully.
 
 The latest version needs Node.js 22.2 or later. On an older Node.js, install version 1.2.0:
 
-| Node.js       | Compatible version of `sheet-to-json` | Install                           |
-| ------------- | ------------------------------------- | --------------------------------- |
-| 22.2 or later | Later than 1.2.0 (latest)             | `npm install sheet-to-json`       |
-| 18.0 to 22.1  | 1.2.0                                 | `npm install sheet-to-json@1.2.0` |
-| Older than 18 | Not supported                         | —                                 |
+| Node.js | Compatible version of `sheet-to-json` | Install |
+| --- | --- | --- |
+| 22.2 or later | Later than 1.2.0 (latest) | `npm install sheet-to-json` |
+| 18.0 to 22.1 | 1.2.0 | `npm install sheet-to-json@1.2.0` |
+| Older than 18 | Not supported | — |
 
 Version 1.2.0 has these limitations, which later versions do not have:
 
