@@ -4,6 +4,30 @@ A guide for the maintainers of `sheet-to-json`. The commands work in PowerShell 
 
 The examples publish version 2.1.0. Use your own version instead.
 
+## The library that makes the changelog
+
+`CHANGELOG.md` is written by [conventional-changelog](https://github.com/conventional-changelog/conventional-changelog). It reads the commits since the tag of the last version and adds a section with them at the top of the file. It needs two packages:
+
+| Package                                      | What it does                                                                                                                                |
+| -------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------- |
+| `conventional-changelog`                     | The command. It reads the commits and the tags of Git, and writes the file.                                                                 |
+| `conventional-changelog-conventionalcommits` | The rules, called a preset. They follow [Conventional Commits](https://www.conventionalcommits.org), and decide the section of each commit. |
+
+Both are development dependencies, so the people who install `sheet-to-json` do not download them.
+
+You do not have to run it. `npm version` runs the script `version` of `package.json` after it changes the version and before it creates the commit:
+
+```json
+"version": "conventional-changelog -p conventionalcommits && git add CHANGELOG.md"
+```
+
+- `-p conventionalcommits` chooses the preset.
+- `git add` includes the file in the commit of the version.
+
+To see the result without writing the file, add `-u --stdout`, as in step 5.
+
+> Do not use the option `-r 0`. It writes the whole file again from the commits, so the notes written by hand are lost.
+
 ## Before the release: the commits
 
 The changelog is made from the first line of each commit since the last version, so write it for the people who use the package. Make one commit for each change.
@@ -136,3 +160,35 @@ git push --follow-tags
 ```bash
 npm deprecate sheet-to-json@2.1.0 "It has a bug. Use 2.1.1"
 ```
+
+## Can a merge to `main` publish the release?
+
+Yes, with a workflow of GitHub Actions. **It is not set up yet**: today, a merge to `main` only runs the tests, and the release is made with the steps above.
+
+### How it would work
+
+The workflow would run after each merge to `main`:
+
+1. Run the tests in every version of Node.js.
+2. Look for the tag of the version in `package.json`. If it exists, stop: the merge has no new version.
+3. Build the library and publish it to npm.
+4. Create the tag and the release in GitHub, with the section of `CHANGELOG.md` as its notes.
+
+A merge would publish only when it changes the version, so you still decide when to make a release. Steps 6 to 9 would become a pull request with the new version:
+
+```bash
+git switch -c release-2.1.0
+npm version minor --no-git-tag-version
+git commit -a -m "2.1.0"
+git push -u origin release-2.1.0
+```
+
+`--no-git-tag-version` changes the version and the changelog, but leaves the commit to you and the tag to the workflow.
+
+### What it needs
+
+- **Permission from npm.** Use [trusted publishing](https://docs.npmjs.com/trusted-publishers), which needs no token. In npmjs.com, open the package and go to **Settings > Trusted publishing**. Choose GitHub Actions, and write the user `julioolivares`, the repository `sheet-to-json` and the file name of the workflow, without its folder. In **Allowed actions**, allow `npm publish`.
+- **A first release soon.** npm removes the permission if nothing is published with it in 2 days.
+- **npm 11.5.1 and Node.js 22.14, or later**, in a runner hosted by GitHub.
+- **Permissions in the workflow:** `id-token: write` to publish to npm, and `contents: write` to create the tag and the release.
+- **`npm publish --ignore-scripts`, after `pnpm build`.** Without that option, the script `postpublish` would also push to GitHub.
