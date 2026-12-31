@@ -22,7 +22,8 @@
     "build": "rollup -c rollup.config.js --environment NODE_ENV:production",
     "build:dev": "rollup -c rollup.config.js --environment NODE_ENV:development",
     "prepublish": "pnpm build",
-    "postpublish": "git push --follow-tags"
+    "postpublish": "git push --follow-tags",
+    "version": "conventional-changelog -p conventionalcommits && git add CHANGELOG.md"
   },
   "keywords": [
     "sheet-to-json",
@@ -66,6 +67,8 @@
     "@types/node": "25.3.5",
     "@types/yauzl": "3.4.0",
     "@types/yazl": "3.3.1",
+    "conventional-changelog": "8.1.3",
+    "conventional-changelog-conventionalcommits": "10.4.3",
     "prettier": "3.8.1",
     "rollup": "4.59.0",
     "rollup-plugin-dts": "6.3.0",
