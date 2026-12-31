@@ -315,6 +315,30 @@ for (const [format, { numbers, fewNumbers }] of Object.entries(files)) {
             assert.equal(recorded.rows(), 2)
         })
 
+        it('should not emit a row after end when a filter destroys the reader', async () => {
+            for (const accepted of [true, false]) {
+                let filtered = 0
+                const filter = () => {
+                    if (++filtered < 3) return true
+                    recorded.reader.destroy()
+                    return accepted
+                }
+                const recorded = record({ path: fewNumbers, filters: [filter] })
+                await recorded.finished()
+                await wait(QUIET)
+                assert.deepEqual(recorded.events, ['row', 'end'])
+                assert.equal(recorded.rows(), 2)
+                assert.equal(filtered, 3)
+            }
+        })
+
+        it('should emit only end when the filter rejects every row', async () => {
+            const { events, finished } = record({ path: numbers, filters: [() => false] })
+            await finished()
+            await wait(QUIET)
+            assert.deepEqual(events, ['end'])
+        })
+
         it('should not emit a row after it reaches maxRows, not even with start', async () => {
             const { reader, events, rows, finished } = record({ path: numbers, maxRows: 3 })
             await finished()
@@ -382,6 +406,20 @@ describe('SheetReader – errors', () => {
             mappers: [
                 () => {
                     throw new Error('mapper')
+                },
+            ],
+        })
+        await finished()
+        await wait(QUIET)
+        assert.deepEqual(events, ['error'])
+    })
+
+    it('should emit an error thrown by a filter', async () => {
+        const { events, finished } = record({
+            path: files.CSV.numbers,
+            filters: [
+                () => {
+                    throw new Error('filter')
                 },
             ],
         })

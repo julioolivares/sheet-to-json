@@ -1,3 +1,4 @@
+import type { RowFilter } from './filter.interface'
 import type { RowMapper } from './mapper.interface'
 
 /**
@@ -13,6 +14,7 @@ type ReaderOptions = {
   maxRows?: number
   sheetName?: string
   mappers?: RowMapper[]
+  filters?: RowFilter[]
 }
 
 export type { ReaderOptions }
