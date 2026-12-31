@@ -1,12 +1,6 @@
-import { sheetToJson } from './readerStream'
+import type { EndEvent, ErrorEvent, RowEvent } from './Events.interface'
 import { ExcelUtils } from './excel.utils'
-import { EndEvent, ErrorEvent, RowEvent } from './Events.interface'
+import { sheetToJson } from './readerStream'
 
-export {
-  sheetToJson,
-  ExcelUtils,
-  // Types
-  RowEvent,
-  EndEvent,
-  ErrorEvent,
-}
+export { sheetToJson, ExcelUtils }
+export type { RowEvent, EndEvent, ErrorEvent }

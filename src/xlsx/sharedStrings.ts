@@ -1,9 +1,8 @@
-import { Readable } from 'node:stream'
-import { RichTextRun } from '../cell.interface'
-import { Attributes, parseXml } from './xml'
-
-const BLOCK_BITS = 10
-const BLOCK_SIZE = 1 << BLOCK_BITS
+import type { Readable } from 'node:stream'
+import type { RichTextRun } from '../cell.interface'
+import { unescapeText } from './cell'
+import { SharedStringTable } from './sharedStringTable'
+import { type Attributes, readXml } from './xml'
 
 /** The tags of a font, and the properties that each one sets. */
 const FONT_PROPERTIES: Record<string, (attributes: Attributes) => Record<string, unknown>> = {
@@ -20,87 +19,65 @@ const FONT_PROPERTIES: Record<string, (attributes: Attributes) => Record<string,
   color: ({ rgb, theme }) => ({ color: theme === undefined ? { argb: rgb } : { theme } }),
 }
 
-/** Excel writes control characters as `_x000D_`. */
-export const unescapeText = (text: string): string =>
-  text.includes('_x')
-    ? text.replace(/_x([0-9a-f]{4})_/gi, (_, hex: string) => String.fromCharCode(parseInt(hex, 16)))
-    : text
+/** Reads the part with the texts of the workbook. Each `<si>` has one text, or several runs with their own font. */
+async function readSharedStrings(stream: Readable): Promise<SharedStringTable> {
+  const table = new SharedStringTable()
+  let text = ''
+  let runs: RichTextRun[] = []
+  let currentRun: RichTextRun | null = null
+  let inText = false
+  // In a guide to the pronunciation of the text, whose `<t>` is not part of it
+  let inPhonetic = false
 
-/**
- * The texts of the workbook, which cells refer to by index. They all have to be in memory, because any cell can use
- * any of them, so they are kept as UTF-8 in blocks: far less memory than one JavaScript string for each.
- */
-export class SharedStrings {
-  private readonly blocks: { data: Buffer; offsets: Uint32Array }[] = []
-  private readonly richTexts = new Map<number, RichTextRun[]>()
-  private pending: string[] = []
-
-  static async read(stream: Readable): Promise<SharedStrings> {
-    const table = new SharedStrings()
-    let text = ''
-    let runs: RichTextRun[] = []
-    let run: RichTextRun | null = null
-    let inText = false
-    let inPhonetic = false
-
-    const parsing = parseXml(stream, {
-      open(name, attributes) {
-        if (name === 'si') {
+  await readXml(stream, {
+    onOpenTag(name, attributes) {
+      switch (name) {
+        case 'si':
           text = ''
           runs = []
-        } else if (name === 't') inText = !inPhonetic
-        else if (name === 'r') run = { font: null, text: '' }
-        else if (name === 'rPh') inPhonetic = true
-        else if (run && FONT_PROPERTIES[name]) {
-          run.font = { ...run.font, ...FONT_PROPERTIES[name](attributes) }
-        }
-      },
-      text(chunk) {
-        if (!inText) return
-        if (run) run.text += chunk
-        else text += chunk
-      },
-      close(name) {
-        if (name === 'si') table.add(unescapeText(text), runs)
-        else if (name === 't') inText = false
-        else if (name === 'rPh') inPhonetic = false
-        else if (name === 'r' && run) {
-          runs.push({ ...run, text: unescapeText(run.text) })
-          run = null
-        }
-      },
-    })
-    for await (const _ of parsing);
-    table.flush()
-    return table
-  }
-
-  get(index: number): string | { richText: RichTextRun[] } {
-    const richText = this.richTexts.get(index)
-    if (richText) return { richText }
-
-    const block = this.blocks[index >> BLOCK_BITS]
-    const position = index & (BLOCK_SIZE - 1)
-    const end = block?.offsets[position + 1]
-    if (end === undefined) throw new Error(`Invalid .xlsx: shared string ${index} does not exist`)
-    return block.data.toString('utf8', block.offsets[position], end)
-  }
-
-  private add(text: string, runs: RichTextRun[]): void {
-    if (runs.length > 0) {
-      this.richTexts.set(this.blocks.length * BLOCK_SIZE + this.pending.length, runs)
-    }
-    // If a text ends in half an emoji and the next one starts with the other half, `join` makes one of them and the
-    // offsets are wrong. `toWellFormed` replaces each half, as the conversion to UTF-8 does
-    if (this.pending.push(text.toWellFormed()) === BLOCK_SIZE) this.flush()
-  }
-
-  private flush(): void {
-    const offsets = new Uint32Array(this.pending.length + 1)
-    this.pending.forEach((text, i) => {
-      offsets[i + 1] = offsets[i] + Buffer.byteLength(text)
-    })
-    this.blocks.push({ data: Buffer.from(this.pending.join('')), offsets })
-    this.pending = []
-  }
+          break
+        case 't':
+          inText = !inPhonetic
+          break
+        case 'r':
+          currentRun = { font: null, text: '' }
+          break
+        case 'rPh':
+          inPhonetic = true
+          break
+        default:
+          if (currentRun && FONT_PROPERTIES[name]) {
+            currentRun.font = { ...currentRun.font, ...FONT_PROPERTIES[name](attributes) }
+          }
+      }
+    },
+    onText(chunk) {
+      if (!inText) return
+      if (currentRun) currentRun.text += chunk
+      else text += chunk
+    },
+    onCloseTag(name) {
+      switch (name) {
+        case 'si':
+          table.add(runs.length > 0 ? { richText: runs } : unescapeText(text))
+          break
+        case 't':
+          inText = false
+          break
+        case 'r':
+          if (currentRun) {
+            runs.push({ font: currentRun.font, text: unescapeText(currentRun.text) })
+            currentRun = null
+          }
+          break
+        case 'rPh':
+          inPhonetic = false
+          break
+      }
+    },
+  })
+  table.flush()
+  return table
 }
+
+export { readSharedStrings }

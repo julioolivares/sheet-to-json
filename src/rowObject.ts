@@ -1,0 +1,29 @@
+import type { CellValue } from './cell.interface'
+
+type RowObject = Record<string, CellValue>
+
+/** A header can also be a formula or a text with several formats. */
+function toHeader(value: CellValue): string {
+  if (typeof value !== 'object') return String(value)
+  if ('richText' in value) return value.richText.map(({ text }) => text).join('')
+  if ('formula' in value) return toHeader(value.result ?? '')
+  return value.error
+}
+
+/** The headers of a sheet, from the values of its first row. */
+function toHeaders(values: CellValue[]): string[] {
+  // `map` keeps the holes, so each header stays in its column
+  return values.map(toHeader)
+}
+
+/** An object with the value of each column under its header. */
+function toRowObject(values: CellValue[], headers: string[]): RowObject {
+  const row: RowObject = {}
+  for (let columnIndex = 0; columnIndex < values.length; columnIndex++) {
+    // An empty cell is a hole, and its key is not in the row
+    if (columnIndex in values) row[headers[columnIndex]] = values[columnIndex]
+  }
+  return row
+}
+
+export { toHeaders, toRowObject }

@@ -1,53 +1,75 @@
 import { posix } from 'node:path'
 import { readXml } from './xml'
-import { ZipArchive } from './zip'
+import type { ZipArchive } from './zip'
 
-export interface Workbook {
-  sheets: { name: string; path: string }[]
-  sharedStringsPath?: string
+interface WorkbookSheet {
+  name: string
+  partPath: string
 }
 
+interface Workbook {
+  sheets: WorkbookSheet[]
+  sharedStringsPartPath?: string
+}
+
+/** A link from one part of the .xlsx to another. */
 interface Relationship {
   id: string
   /** Last part of the type: `worksheet`, `sharedStrings`... */
   type: string
-  path: string
+  targetPartPath: string
 }
 
-async function readRelationships(zip: ZipArchive, partPath: string): Promise<Relationship[]> {
-  const folder = posix.dirname(partPath)
-  const relsPath = posix.join(folder, '_rels', `${posix.basename(partPath)}.rels`)
+/** The source of the relationships of the whole file, which belong to no part. */
+const PACKAGE_ROOT = ''
+const DEFAULT_WORKBOOK_PART_PATH = 'xl/workbook.xml'
+
+async function readRelationships(zip: ZipArchive, sourcePartPath: string): Promise<Relationship[]> {
+  const folder = posix.dirname(sourcePartPath)
+  const relationshipsPartPath = posix.join(
+    folder,
+    '_rels',
+    `${posix.basename(sourcePartPath)}.rels`
+  )
   const relationships: Relationship[] = []
-  await readXml(await zip.read(relsPath), {
-    open(name, { Id, Type, Target, TargetMode }) {
+  await readXml(await zip.openPart(relationshipsPartPath), {
+    onOpenTag(name, { Id, Type, Target, TargetMode }) {
       if (name !== 'Relationship' || !Type || !Target || TargetMode === 'External') return
       relationships.push({
         id: Id,
         type: posix.basename(Type),
-        path: Target.startsWith('/') ? Target.slice(1) : posix.join(folder, Target),
+        targetPartPath: Target.startsWith('/') ? Target.slice(1) : posix.join(folder, Target),
       })
     },
   })
   return relationships
 }
 
-export async function readWorkbook(zip: ZipArchive): Promise<Workbook> {
-  const root = await readRelationships(zip, '')
-  const workbookPath = root.find(({ type }) => type === 'officeDocument')?.path ?? 'xl/workbook.xml'
-  const relationships = await readRelationships(zip, workbookPath)
+async function readWorkbook(zip: ZipArchive): Promise<Workbook> {
+  const packageRelationships = await readRelationships(zip, PACKAGE_ROOT)
+  const workbookPartPath =
+    packageRelationships.find(({ type }) => type === 'officeDocument')?.targetPartPath ??
+    DEFAULT_WORKBOOK_PART_PATH
+  const relationships = await readRelationships(zip, workbookPartPath)
 
-  const sheets: Workbook['sheets'] = []
-  await readXml(await zip.read(workbookPath), {
-    open(name, attributes) {
-      if (name !== 'sheet') return
+  const sheets: WorkbookSheet[] = []
+  await readXml(await zip.openPart(workbookPartPath), {
+    onOpenTag(tagName, attributes) {
+      if (tagName !== 'sheet') return
+      // It is usually `r:id`, but each file chooses the prefix
       const idKey = Object.keys(attributes).find((key) => key.endsWith(':id'))
       const target = relationships.find(({ id }) => idKey && id === attributes[idKey])
       // Chart sheets have no rows
-      if (target?.type === 'worksheet') sheets.push({ name: attributes.name, path: target.path })
+      if (target?.type === 'worksheet') {
+        sheets.push({ name: attributes.name, partPath: target.targetPartPath })
+      }
     },
   })
   return {
     sheets,
-    sharedStringsPath: relationships.find(({ type }) => type === 'sharedStrings')?.path,
+    sharedStringsPartPath: relationships.find(({ type }) => type === 'sharedStrings')
+      ?.targetPartPath,
   }
 }
+
+export { readWorkbook }

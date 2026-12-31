@@ -19,7 +19,7 @@ interface ErrorEvent {
 
 interface EndEvent {
   /**
-   * Emitted when a sheet has been fully read.
+   * Emitted once, when the whole file has been read, `maxRows` is reached or the reader is destroyed.
    */
   (): void
 }

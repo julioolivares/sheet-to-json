@@ -1,15 +1,13 @@
-import { pipeline, Readable } from 'node:stream'
+import { pipeline, type Readable } from 'node:stream'
 import { parse } from 'csv-parse'
+import type { WorksheetRow } from './worksheet.interface'
 
 /**
- * Yields each record of a CSV as an array of fields. A quoted field can have commas, quotes and line breaks.
+ * Yields the rows of a CSV. A quoted field can have delimiters, quotes and line breaks.
  * @param {Readable} stream - The content of the file, already decoded to text.
  * @param {string} delimiter - The character between the fields.
  */
-export async function* readCsvRecords(
-  stream: Readable,
-  delimiter: string
-): AsyncGenerator<string[]> {
+async function* readCsvRows(stream: Readable, delimiter: string): AsyncGenerator<WorksheetRow[]> {
   const parser = parse({
     bom: true,
     delimiter,
@@ -20,5 +18,13 @@ export async function* readCsvRecords(
   })
   // An error of the file destroys the parser, so the loop below throws it
   pipeline(stream, parser, () => {})
-  for await (const record of parser) yield record
+
+  let rowNumber = 0
+  for await (const values of parser) {
+    rowNumber++
+    // One row in each group, so an async listener can stop the reader before the next one
+    yield [{ rowNumber, values }]
+  }
 }
+
+export { readCsvRows }

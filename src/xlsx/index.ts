@@ -1,31 +1,32 @@
-import { Worksheet } from '../worksheet.interface'
-import { SharedStrings } from './sharedStrings'
+import type { Worksheet } from '../worksheet.interface'
+import { readSharedStrings } from './sharedStrings'
 import { readWorkbook } from './workbook'
 import { readWorksheet } from './worksheet'
 import { ZipArchive } from './zip'
 
 /**
- * Yields the worksheets of an .xlsx in the order of the workbook. The rows of each one are read from the file as they
- * are consumed, and without temporary files.
- * @param {string} path - The path to the file.
- * @param {string} [sheetName] - Read only the sheet with this name.
+ * Yields the worksheets of an .xlsx in the order of the workbook, or only the one called `sheetName`. The rows of each
+ * one are read from the file as they are consumed, and without temporary files.
  */
-export async function* readXlsx(path: string, sheetName?: string): AsyncGenerator<Worksheet> {
-  const zip = await ZipArchive.open(path)
+async function* readXlsx(filePath: string, sheetName?: string): AsyncGenerator<Worksheet> {
+  const zip = await ZipArchive.open(filePath)
   try {
-    const { sheets, sharedStringsPath } = await readWorkbook(zip)
-    const selected = sheets.filter(({ name }) => !sheetName || name === sheetName)
-    if (selected.length === 0) return
+    const { sheets, sharedStringsPartPath } = await readWorkbook(zip)
+    const selectedSheets = sheets.filter(({ name }) => !sheetName || name === sheetName)
+    if (selectedSheets.length === 0) return
 
+    // Some files link to this part without having it, which is only an error if a cell uses it
     const sharedStrings =
-      sharedStringsPath && zip.has(sharedStringsPath)
-        ? await SharedStrings.read(await zip.read(sharedStringsPath))
+      sharedStringsPartPath && zip.hasPart(sharedStringsPartPath)
+        ? await readSharedStrings(await zip.openPart(sharedStringsPartPath))
         : undefined
 
-    for (const sheet of selected) {
-      yield { name: sheet.name, rows: readWorksheet(await zip.read(sheet.path), sharedStrings) }
+    for (const { name, partPath } of selectedSheets) {
+      yield { name, rows: readWorksheet(await zip.openPart(partPath), sharedStrings) }
     }
   } finally {
     zip.close()
   }
 }
+
+export { readXlsx }

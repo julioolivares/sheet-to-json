@@ -1,12 +1,13 @@
 import { readFile } from 'node:fs/promises'
 import type { CellObject, WorkBook, WorkSheet } from '@e965/xlsx'
-import { CellValue, FormulaValue } from './cell.interface'
-import { Worksheet, WorksheetRow } from './worksheet.interface'
+import type { CellValue } from './cell.interface'
+import type { Worksheet, WorksheetRow } from './worksheet.interface'
 
 /** How many rows are emitted before the timers and the I/O of the program get their turn. */
-const GROUP_SIZE = 500
+const ROWS_PER_GROUP = 500
 
-const ERRORS: Record<number, string> = {
+/** The text that Excel shows for each error code of the file. */
+const ERROR_TEXTS: Record<number, string> = {
   0x00: '#NULL!',
   0x07: '#DIV/0!',
   0x0f: '#VALUE!',
@@ -16,28 +17,51 @@ const ERRORS: Record<number, string> = {
   0x2a: '#N/A',
 }
 
-function toCellValue({ t: type, v: value, f: formula }: CellObject): CellValue | undefined {
-  const result =
-    type === 'e' ? { error: ERRORS[value as number] ?? '#ERROR!' } : (value as string | number)
-  if (formula !== undefined) {
-    return (result === undefined ? { formula } : { formula, result }) as FormulaValue
+/** The library leaves holes in the place of the cells and rows that the file does not have. */
+type SparseCells = (CellObject | undefined)[]
+
+async function loadWorkbook(filePath: string): Promise<WorkBook> {
+  // Imported here so that only the programs that read .xls files load the library
+  const { read, set_cptable } = await import('@e965/xlsx')
+  // The files of Excel 95 and older have their texts in the encoding of each country
+  set_cptable(await import('@e965/xlsx/dist/cpexcel'))
+
+  const content = await readFile(filePath)
+  try {
+    return read(content, { dense: true, cellHTML: false, cellText: false })
+  } catch (error) {
+    const reason = error instanceof Error ? error.message : error
+    throw new Error(`The Excel file is damaged or has a password: ${reason}`, { cause: error })
   }
+}
+
+function toCellValue({ t: type, v: value, f: formula }: CellObject): CellValue | undefined {
+  // The dates are numbers too: the library only gives `Date` objects with its option `cellDates`
+  const result =
+    type === 'e'
+      ? { error: ERROR_TEXTS[value as number] ?? '#ERROR!' }
+      : (value as string | number | boolean | undefined)
+  if (formula !== undefined) return result === undefined ? { formula } : { formula, result }
   return result === '' ? undefined : result
 }
 
+function toRowValues(cells: SparseCells): CellValue[] {
+  const values: CellValue[] = []
+  cells.forEach((cell, columnIndex) => {
+    const value = cell && toCellValue(cell)
+    if (value !== undefined) values[columnIndex] = value
+  })
+  return values
+}
+
 async function* readRows(sheet: WorkSheet): AsyncGenerator<WorksheetRow[]> {
-  const data: (CellObject | undefined)[][] = sheet['!data'] ?? []
-  for (let start = 0; start < data.length; start += GROUP_SIZE) {
+  const sheetCells: (SparseCells | undefined)[] = sheet['!data'] ?? []
+  for (let start = 0; start < sheetCells.length; start += ROWS_PER_GROUP) {
+    const end = Math.min(start + ROWS_PER_GROUP, sheetCells.length)
     const rows: WorksheetRow[] = []
-    const end = Math.min(start + GROUP_SIZE, data.length)
-    for (let index = start; index < end; index++) {
-      if (!data[index]) continue
-      const values: CellValue[] = []
-      data[index].forEach((cell, column) => {
-        const value = cell && toCellValue(cell)
-        if (value !== undefined) values[column] = value
-      })
-      rows.push({ rowNumber: index + 1, values })
+    for (let rowIndex = start; rowIndex < end; rowIndex++) {
+      const rowCells = sheetCells[rowIndex]
+      if (rowCells) rows.push({ rowNumber: rowIndex + 1, values: toRowValues(rowCells) })
     }
     yield rows
     // The whole file is in memory, so nothing else here gives a turn to the event loop
@@ -46,23 +70,11 @@ async function* readRows(sheet: WorkSheet): AsyncGenerator<WorksheetRow[]> {
 }
 
 /**
- * Yields the worksheets of an .xls. This format cannot be streamed, so the whole file is in memory. It has 65,536 rows
- * for each sheet at most.
+ * Yields the worksheets of an .xls, or only the one called `sheetName`. This format cannot be streamed, so the whole
+ * file is in memory. It has 65,536 rows for each sheet at most.
  */
-export async function* readXls(path: string, sheetName?: string): AsyncGenerator<Worksheet> {
-  const { read, set_cptable } = await import('@e965/xlsx')
-  // The files of Excel 95 and older have their texts in the encoding of each country
-  set_cptable(await import('@e965/xlsx/dist/cpexcel'))
-
-  const content = await readFile(path)
-  let workbook: WorkBook
-  try {
-    workbook = read(content, { dense: true, cellHTML: false, cellText: false })
-  } catch (error) {
-    const message = error instanceof Error ? error.message : error
-    throw new Error(`The Excel file is damaged or has a password: ${message}`, { cause: error })
-  }
-
+async function* readXls(filePath: string, sheetName?: string): AsyncGenerator<Worksheet> {
+  const workbook = await loadWorkbook(filePath)
   for (const name of workbook.SheetNames) {
     if (sheetName && name !== sheetName) continue
     const sheet = workbook.Sheets[name]
@@ -70,3 +82,5 @@ export async function* readXls(path: string, sheetName?: string): AsyncGenerator
     if (sheet['!type'] !== 'chart') yield { name, rows: readRows(sheet) }
   }
 }
+
+export { readXls }
