@@ -1,6 +1,6 @@
 /**
- * Writes the files of tests/fixtures/files. The tests only read them, so this is not part of the suite: run it by hand
- * after changing this file or data.ts, and commit the files too.
+ * Writes the files of tests/fixtures/files, except the ones in `large`. The tests only read them, so this is not part of
+ * the suite: run it by hand after changing this file or data.ts, and commit the files too.
  *
  *     npx tsx tests/fixtures/generate.ts
  */

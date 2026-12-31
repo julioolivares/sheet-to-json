@@ -5,11 +5,13 @@ import { once } from 'node:events'
 import { existsSync, unlinkSync } from 'node:fs'
 import { readFile } from 'node:fs/promises'
 import path from 'node:path'
-import { fixture } from './helpers'
+import { FIXTURES, fixture } from './helpers'
 
 const CLI = path.resolve('dist', 'cli.mjs')
 const CSV_PATH = path.resolve('tests', 'fixtures', 'sample.csv')
-const XLSX_PATH = path.resolve('resources', 'large_data_set.xlsx')
+const XLSX_PATH = fixture('large/large_data_set.xlsx')
+/** Its sheets are 'Año', with 199 rows, and 'Dos', with 2. */
+const TWO_SHEETS_XLSX = path.join(FIXTURES, 'libreoffice.xlsx')
 
 function run(args: string[], nodeOptions: string[] = []): Promise<{ stdout: string; stderr: string; code: number | null }> {
     return new Promise((resolve) => {
@@ -271,7 +273,7 @@ describe('CLI – XLSX', () => {
     })
 
     it('should filter by sheet with -s', async () => {
-        const { stdout, code } = await run([XLSX_PATH, '-s', 'Data sheet', '-n', '3', '-o', OUTPUT])
+        const { stdout, code } = await run([TWO_SHEETS_XLSX, '-s', 'Año', '-n', '3', '-o', OUTPUT])
         assert.equal(code, 0)
         assert.ok(stdout.includes('Written 3 rows'))
 
@@ -282,7 +284,7 @@ describe('CLI – XLSX', () => {
     })
 
     it('should filter by sheet with --sheet-name', async () => {
-        const { stdout, code } = await run([XLSX_PATH, '--sheet-name', 'Second sheet', '-n', '2', '-o', OUTPUT])
+        const { stdout, code } = await run([TWO_SHEETS_XLSX, '--sheet-name', 'Dos', '-o', OUTPUT])
         assert.equal(code, 0)
         assert.ok(stdout.includes('Written 2 rows'))
 
@@ -336,7 +338,7 @@ describe('CLI – error handling', () => {
 describe('CLI – stop before the end', () => {
     const NUMBERS = fixture('csv/numbers.csv')
     /** Its output does not fit in a pipe, so the CLI cannot finish before the test closes it. */
-    const BIG_CSV = path.resolve('resources', 'large_data_set.csv')
+    const BIG_CSV = fixture('large/large_data_set.csv')
     const OUTPUT = path.resolve('tests', 'fixtures', '_test_interrupted_output.json')
 
     it('should write the rows read so far with Ctrl+C and -o', async () => {

@@ -5,7 +5,7 @@ const BATCH_SIZE = 25000
 
 /* // Make instance of SheetReader and start reading the file
 const readerXlsx = sheetToJson({
-    path: path.resolve(process.cwd(), 'resources', 'large_data_set.xlsx'),
+    path: path.resolve(process.cwd(), 'tests', 'fixtures', 'files', 'large', 'large_data_set.xlsx'),
 })
 
 readerXlsx.on('row', ({ row, sheetName, rowNumber }) => {

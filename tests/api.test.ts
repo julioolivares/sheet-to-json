@@ -9,7 +9,9 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const FIXTURES = path.resolve(__dirname, 'fixtures')
 const CSV_PATH = path.join(FIXTURES, 'sample.csv')
 const QUOTED_CSV = path.join(FIXTURES, 'quoted.csv')
-const XLSX_PATH = path.resolve('resources', 'large_data_set.xlsx')
+const XLSX_PATH = path.join(FIXTURES, 'files', 'large', 'large_data_set.xlsx')
+/** Its sheets are 'Año', with 199 rows, and 'Dos', with 2. */
+const TWO_SHEETS_XLSX = path.join(FIXTURES, 'libreoffice.xlsx')
 
 // ─── helpers ────────────────────────────────────────────────
 function collect(reader: ReturnType<typeof sheetToJson>): Promise<{ row: object; sheetName: string; rowNumber: number }[]> {
@@ -156,21 +158,19 @@ describe('sheetToJson – XLSX', () => {
         const reader = sheetToJson({
             path: XLSX_PATH,
             maxRows: 3,
-            headers: [['h1', 'h2', 'h3', 'h4', 'h5', 'h6']],
+            headers: [['h1', 'h2', 'h3', 'h4']],
         })
         const rows = await collect(reader)
         assert.equal(rows.length, 3)
-        const row = rows[0].row as Record<string, unknown>
-        assert.ok('h1' in row)
-        assert.ok('h2' in row)
+        assert.deepEqual(Object.keys(rows[0].row), ['h1', 'h2', 'h3', 'h4'])
     })
 
     it('should only emit rows from the specified sheetName', async () => {
-        const reader = sheetToJson({ path: XLSX_PATH, sheetName: 'Data sheet', maxRows: 3 })
+        const reader = sheetToJson({ path: TWO_SHEETS_XLSX, sheetName: 'Año' })
         const rows = await collect(reader)
 
-        assert.ok(rows.length > 0)
-        assert.ok(rows.every(r => r.sheetName === 'Data sheet'))
+        assert.equal(rows.length, 199)
+        assert.ok(rows.every(r => r.sheetName === 'Año'))
     })
 
     it('should emit no rows when sheetName does not match any sheet', async () => {
@@ -181,10 +181,11 @@ describe('sheetToJson – XLSX', () => {
     })
 
     it('should skip other sheets when sheetName is provided', async () => {
-        const reader = sheetToJson({ path: XLSX_PATH, sheetName: 'Second sheet', maxRows: 3 })
+        const reader = sheetToJson({ path: TWO_SHEETS_XLSX, sheetName: 'Dos' })
         const rows = await collect(reader)
 
-        assert.ok(rows.every(r => r.sheetName === 'Second sheet'))
+        assert.equal(rows.length, 2)
+        assert.ok(rows.every(r => r.sheetName === 'Dos'))
     })
 
     it('should use the mapper that matches the current xlsx sheet index', async () => {
