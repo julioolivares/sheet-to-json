@@ -34,5 +34,4 @@ async function saveTemporaryFile(content: AsyncIterable<Uint8Array>): Promise<nu
   }
 }
 
-/* node:coverage disable */
 export { saveTemporaryFile }

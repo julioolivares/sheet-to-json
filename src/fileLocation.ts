@@ -59,5 +59,4 @@ function locate(path: string): string | URL {
   return url
 }
 
-/* node:coverage disable */
 export { decodeName, isUrl, locate, S3_ORIGIN }

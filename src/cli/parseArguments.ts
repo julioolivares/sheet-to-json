@@ -1,4 +1,3 @@
-/* node:coverage disable */
 import type { ReaderOptions } from '../readerOptions.interface'
 
 /** The mappers and the filters are functions, so no argument can give them. */
@@ -17,7 +16,6 @@ type Command =
  * Turns the arguments into what the CLI has to do. --help, --version and an invalid argument decide it
  * as soon as they are reached, so the arguments after them are not read.
  */
-/* node:coverage enable */
 function parseArguments(argv: string[]): Command {
   const options: Partial<ConvertOptions> = {}
 
@@ -94,6 +92,5 @@ function parseArguments(argv: string[]): Command {
   return { type: 'convert', options: { ...options, path } }
 }
 
-/* node:coverage disable */
 export { parseArguments }
 export type { ConvertOptions }

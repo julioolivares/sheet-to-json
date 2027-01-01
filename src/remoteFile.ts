@@ -45,5 +45,4 @@ async function* download(url: URL, signal: AbortSignal): AsyncGenerator<Uint8Arr
   }
 }
 
-/* node:coverage disable */
 export { download, fileNameOf }

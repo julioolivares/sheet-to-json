@@ -19,5 +19,4 @@ class ExcelUtils {
   }
 }
 
-/* node:coverage disable */
 export { ExcelUtils }

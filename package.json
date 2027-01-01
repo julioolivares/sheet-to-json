@@ -16,7 +16,7 @@
   "scripts": {
     "test": "tsx --test tests/**/*.test.ts",
     "test:large": "pnpm build && node tests/large-xlsx-memory.mjs",
-    "test:coverage": "tsx --test --experimental-test-coverage --test-coverage-include=src/** --test-coverage-exclude=src/cli/help.ts tests/**/*.test.ts",
+    "test:coverage": "node --import ./tests/typescript-imports.mjs --test --experimental-test-coverage --test-coverage-lines=99 --test-coverage-include=src/** --test-coverage-exclude=src/cli/help.ts tests/**/*.test.ts",
     "prettier": "prettier --write ./src/**/*.ts",
     "dev": "tsx --watch src/run.ts",
     "build": "rollup -c rollup.config.js --environment NODE_ENV:production --forceExit",

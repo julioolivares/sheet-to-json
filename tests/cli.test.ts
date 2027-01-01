@@ -11,7 +11,7 @@ import { FIXTURES, fixture } from './helpers'
 
 /** The built CLI, or its source when the coverage is measured. */
 const CLI = process.env.NODE_V8_COVERAGE
-    ? ['--import', 'tsx', path.resolve('src', 'cli.ts')]
+    ? ['--import', './tests/typescript-imports.mjs', path.resolve('src', 'cli.ts')]
     : [path.resolve('dist', 'cli.mjs')]
 const CSV_PATH = path.resolve('tests', 'fixtures', 'sample.csv')
 const XLSX_PATH = fixture('large/large_data_set.xlsx')
@@ -299,12 +299,14 @@ describe('CLI – XLSX', () => {
         unlinkSync(OUTPUT)
     })
 
-    it('should output 0 rows when sheet name does not match', async () => {
-        const { stdout, code } = await run([XLSX_PATH, '-s', 'Nonexistent', '-o', OUTPUT])
-        assert.equal(code, 0)
-        assert.ok(stdout.includes('Written 0 rows'))
-
-        unlinkSync(OUTPUT)
+    it('should show an error in one line, and not write the output, when sheet name does not match', async () => {
+        for (const output of [[], ['-o', OUTPUT]]) {
+            const { stdout, stderr, code } = await run([TWO_SHEETS_XLSX, '-s', 'Nonexistent', ...output])
+            assert.equal(code, 1)
+            assert.equal(stdout, '')
+            assert.equal(stderr, 'Error: The Excel file has no sheet "Nonexistent". Its sheets are: "Año", "Dos".\n')
+        }
+        assert.equal(existsSync(OUTPUT), false)
     })
 })
 

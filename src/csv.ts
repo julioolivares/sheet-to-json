@@ -27,5 +27,4 @@ async function* readCsvRows(stream: Readable, delimiter: string): AsyncGenerator
   }
 }
 
-/* node:coverage disable */
 export { readCsvRows }

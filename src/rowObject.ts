@@ -1,10 +1,8 @@
-/* node:coverage disable */
 import type { CellValue } from './cell.interface'
 
 type RowObject = Record<string, CellValue>
 
 /** A header can also be a formula or a text with several formats. */
-/* node:coverage enable */
 function toHeader(value: CellValue): string {
   if (typeof value !== 'object') return String(value)
   if ('richText' in value) return value.richText.map(({ text }) => text).join('')
@@ -39,5 +37,4 @@ function toRowObject(values: CellValue[], headers: string[]): RowObject {
   return row
 }
 
-/* node:coverage disable */
 export { findRepeatedHeaders, toHeaders, toRowObject }

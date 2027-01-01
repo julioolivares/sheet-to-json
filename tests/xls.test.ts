@@ -40,7 +40,6 @@ describe('XLS', () => {
         const file = fixture('xls/two-sheets.xls')
         assert.deepEqual(await rowsOf(file), [{ a: 1 }, { a: 2, b: 'x' }, { c: 3 }, { c: 4 }])
         assert.deepEqual(await rowsOf(file, { sheetName: 'Two' }), [{ c: 3 }, { c: 4 }])
-        assert.deepEqual(await rowsOf(file, { sheetName: 'None' }), [])
         assert.deepEqual(await rowsOf(file, { maxRows: 3 }), [{ a: 1 }, { a: 2, b: 'x' }, { c: 3 }])
         assert.deepEqual(await rowsOf(file, { includeFirstRow: true, sheetName: 'Two', headers: [['z']] }), [
             { z: 'c' },
@@ -75,6 +74,14 @@ describe('XLS', () => {
         const [{ formula, error }] = await rowsOf(fixture('xls/unknown-values.xls'))
         assert.deepEqual(Object.keys(formula), ['formula'])
         assert.deepEqual(error, { error: '#ERROR!' })
+    })
+
+    it('should emit an error when the file names a sheet that it does not have', async () => {
+        const file = fixture('xls/sheet-without-content.xls')
+        const error = /^Error: The Excel file is damaged: the sheet "Two" has no content$/
+        await assert.rejects(readAll(file), error)
+        await assert.rejects(readAll(file, { sheetName: 'Two' }), error)
+        assert.deepEqual(await rowsOf(file, { sheetName: 'One' }), [{ a: 1 }, { a: 2, b: 'x' }])
     })
 
     it('should emit an error when the file is cut short', async () => {

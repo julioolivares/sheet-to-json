@@ -36,10 +36,13 @@ const toEntryKey = (partPath: string): string => partPath.toLowerCase()
  * fewer rows.
  */
 class ZipArchive {
-  private constructor(
-    private readonly zip: yauzl.ZipFile,
-    private readonly entries: Map<string, yauzl.Entry>
-  ) {}
+  private readonly zip: yauzl.ZipFile
+  private readonly entries: Map<string, yauzl.Entry>
+
+  private constructor(zip: yauzl.ZipFile, entries: Map<string, yauzl.Entry>) {
+    this.zip = zip
+    this.entries = entries
+  }
 
   /** A descriptor is closed with the archive, and also if it cannot be opened. */
   static async open(file: ZipFileInput): Promise<ZipArchive> {
@@ -75,6 +78,5 @@ class ZipArchive {
   }
 }
 
-/* node:coverage disable */
 export { ZipArchive }
 export type { ZipFileInput }

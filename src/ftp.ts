@@ -6,7 +6,6 @@ const DEFAULT_PORT = 21
 /** Yields the content of a file of a public FTP server while it is downloaded. */
 async function* downloadFromFtp(url: URL, signal: AbortSignal): AsyncGenerator<Uint8Array> {
   // Loaded only when it is used
-  /* node:coverage ignore next */
   const { Client } = await import('basic-ftp')
   const client = new Client()
   const stop = () => client.close()
@@ -32,5 +31,4 @@ async function* downloadFromFtp(url: URL, signal: AbortSignal): AsyncGenerator<U
   }
 }
 
-/* node:coverage disable */
 export { downloadFromFtp }

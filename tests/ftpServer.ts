@@ -15,9 +15,11 @@ class FtpServer {
     readonly commands: string[] = []
     /** The connections that are open now. */
     readonly sockets = new Set<Socket>()
+    private readonly files: Record<string, FtpFile>
     private readonly server: Server
 
-    constructor(private readonly files: Record<string, FtpFile>) {
+    constructor(files: Record<string, FtpFile>) {
+        this.files = files
         this.server = createServer((socket) => this.serve(this.track(socket)))
     }
 

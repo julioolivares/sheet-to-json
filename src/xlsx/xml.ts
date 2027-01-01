@@ -1,6 +1,4 @@
-/* node:coverage disable */
 import type { Readable } from 'node:stream'
-/* node:coverage enable */
 import { parser as createParser } from 'sax'
 
 type Attributes = Record<string, string>
@@ -52,6 +50,5 @@ async function readXml(stream: Readable, handlers: XmlHandlers): Promise<void> {
   for await (const _ of parseXml(stream, handlers));
 }
 
-/* node:coverage disable */
 export { parseXml, readXml }
 export type { Attributes }

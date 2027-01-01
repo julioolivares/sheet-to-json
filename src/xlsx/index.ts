@@ -2,6 +2,7 @@ import { readSharedStrings } from './sharedStrings'
 import { readWorkbook } from './workbook'
 import { readWorksheet } from './worksheet'
 import { ZipArchive, type ZipFileInput } from './zip'
+import { selectSheets } from '../sheetOptions'
 import type { Worksheet } from '../worksheet.interface'
 
 /**
@@ -12,8 +13,7 @@ async function* readXlsx(file: ZipFileInput, sheetName?: string): AsyncGenerator
   const zip = await ZipArchive.open(file)
   try {
     const { sheets, sharedStringsPartPath } = await readWorkbook(zip)
-    const selectedSheets = sheets.filter(({ name }) => !sheetName || name === sheetName)
-    if (selectedSheets.length === 0) return
+    const selectedSheets = selectSheets(sheets, sheetName)
 
     // Some files link to this part without having it, which is only an error if a cell uses it
     const sharedStrings =
@@ -30,5 +30,4 @@ async function* readXlsx(file: ZipFileInput, sheetName?: string): AsyncGenerator
   }
 }
 
-/* node:coverage disable */
 export { readXlsx }

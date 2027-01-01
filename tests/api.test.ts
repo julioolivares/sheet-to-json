@@ -236,11 +236,9 @@ describe('sheetToJson – XLSX', () => {
         assert.ok(rows.every(r => r.sheetName === 'Año'))
     })
 
-    it('should emit no rows when sheetName does not match any sheet', async () => {
+    it('should emit an error when sheetName does not match any sheet', async () => {
         const reader = sheetToJson({ path: XLSX_PATH, sheetName: 'Nonexistent Sheet' })
-        const rows = await collect(reader)
-
-        assert.equal(rows.length, 0)
+        await assert.rejects(collect(reader), /^Error: The Excel file has no sheet "Nonexistent Sheet"\./)
     })
 
     it('should skip other sheets when sheetName is provided', async () => {
