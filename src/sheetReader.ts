@@ -10,6 +10,7 @@ import type { RowMapper } from './mapper.interface'
 import type { ReaderOptions } from './readerOptions.interface'
 import { readRemoteFile } from './remoteWorksheets'
 import { findRepeatedHeaders, toHeaders, toRowObject } from './rowObject'
+import { checkSingleSheetOptions, type SheetOptionName, toSheetOptions } from './sheetOptions'
 import type { Worksheet } from './worksheet.interface'
 
 type Worksheets = AsyncIterable<Worksheet> | Iterable<Worksheet>
@@ -42,6 +43,8 @@ class SheetReader extends EventEmitter {
   private readonly sheetName?: string
   private readonly mappers?: RowMapper[]
   private readonly filters?: RowFilter[]
+  /** The options that were given for a file with only one sheet. */
+  private readonly singleSheetOptions: SheetOptionName[]
 
   /** Only for a local CSV: an Excel file is closed by its own reader. */
   private csvStream?: ReadStream
@@ -79,13 +82,16 @@ class SheetReader extends EventEmitter {
     // `||` because an empty text also means the default
     this.encoding = encoding || 'utf-8'
     this.delimiter = delimiter || ','
-    this.headers = headers
     this.headerRow = headerRow || 1
     this.includeFirstRow = includeFirstRow || false
     this.maxRows = maxRows
     this.sheetName = sheetName
-    this.mappers = mappers
-    this.filters = filters
+
+    const sheetOptions = toSheetOptions({ headers, mappers, filters })
+    this.headers = sheetOptions.headers
+    this.mappers = sheetOptions.mappers
+    this.filters = sheetOptions.filters
+    this.singleSheetOptions = sheetOptions.singleSheetOptions
   }
 
   /**
@@ -175,7 +181,8 @@ class SheetReader extends EventEmitter {
     if (!CSV_EXTENSION.test(file)) return readExcelFile(file, sheetName)
 
     this.csvStream = createReadStream(file, { encoding })
-    return [{ name: basename(file), rows: readCsvRows(this.csvStream, delimiter) }]
+    const name = basename(file)
+    return [{ name, sheetNames: [name], rows: readCsvRows(this.csvStream, delimiter) }]
   }
 
   /** Emits every event of the file, in order: its rows, and then 'end' or 'error'. */
@@ -197,7 +204,8 @@ class SheetReader extends EventEmitter {
   private async emitRows(worksheets: Worksheets): Promise<void> {
     let sheetIndex = 0
 
-    for await (const { name: sheetName, rows } of worksheets) {
+    for await (const { name: sheetName, sheetNames, rows } of worksheets) {
+      checkSingleSheetOptions(this.singleSheetOptions, sheetNames)
       const mapper = this.mappers?.[sheetIndex]
       const filter = this.filters?.[sheetIndex]
       const customHeaders = this.headers?.[sheetIndex]

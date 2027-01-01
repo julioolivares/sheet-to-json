@@ -21,8 +21,9 @@ async function* readXlsx(file: ZipFileInput, sheetName?: string): AsyncGenerator
         ? await readSharedStrings(await zip.openPart(sharedStringsPartPath))
         : undefined
 
+    const sheetNames = selectedSheets.map(({ name }) => name)
     for (const { name, partPath } of selectedSheets) {
-      yield { name, rows: readWorksheet(await zip.openPart(partPath), sharedStrings) }
+      yield { name, sheetNames, rows: readWorksheet(await zip.openPart(partPath), sharedStrings) }
     }
   } finally {
     zip.close()

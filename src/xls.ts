@@ -76,11 +76,12 @@ async function* readRows(sheet: WorkSheet): AsyncGenerator<WorksheetRow[]> {
  */
 async function* readXls(file: string | Buffer, sheetName?: string): AsyncGenerator<Worksheet> {
   const workbook = await loadWorkbook(file)
-  for (const name of workbook.SheetNames) {
-    if (sheetName && name !== sheetName) continue
-    const sheet = workbook.Sheets[name]
-    // Chart sheets have no rows
-    if (sheet['!type'] !== 'chart') yield { name, rows: readRows(sheet) }
+  const sheetNames = workbook.SheetNames.filter(
+    // Chart sheets have no rows. A damaged file can name a sheet that it does not have, which is an error when it is read
+    (name) => (!sheetName || name === sheetName) && workbook.Sheets[name]?.['!type'] !== 'chart'
+  )
+  for (const name of sheetNames) {
+    yield { name, sheetNames, rows: readRows(workbook.Sheets[name]) }
   }
 }
 

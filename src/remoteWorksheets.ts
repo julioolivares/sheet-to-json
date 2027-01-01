@@ -66,7 +66,7 @@ async function* readRemoteFile(
     const format = formatOf(start, name)
     if (format === 'csv') {
       const stream = Readable.from(content, { objectMode: false }).setEncoding(encoding)
-      yield { name, rows: readCsvRows(stream, delimiter) }
+      yield { name, sheetNames: [name], rows: readCsvRows(stream, delimiter) }
     } else if (format === 'xls') {
       // This format needs the whole file in memory
       yield* readXls(await readAll(content), sheetName)

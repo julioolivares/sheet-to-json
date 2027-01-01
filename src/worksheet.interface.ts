@@ -8,6 +8,8 @@ interface WorksheetRow {
 
 interface Worksheet {
   name: string
+  /** The names of all the worksheets that are read, also this one, in order. */
+  sheetNames: string[]
   /** The rows in groups, in order. */
   rows: AsyncIterable<WorksheetRow[]>
 }
