@@ -87,7 +87,7 @@ async function readNextVersion() {
   }
 
   const notes = firstSection(
-    read('pnpm exec conventional-changelog -p conventionalcommits -u --stdout')
+    read('pnpm exec conventional-changelog -n scripts/changelog.config.mjs -u --stdout')
   )
   if (notes.includes('\n### ⚠ BREAKING CHANGES')) return { notes, command: 'npm version major' }
   if (notes.includes('\n### Features')) return { notes, command: 'npm version minor' }

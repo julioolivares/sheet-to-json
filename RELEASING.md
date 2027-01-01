@@ -11,23 +11,23 @@ The examples publish version 2.1.0. Use your own version instead.
 | Package | What it does |
 | --- | --- |
 | `conventional-changelog` | The command. It reads the commits and the tags of Git, and writes the file. |
-| `conventional-changelog-conventionalcommits` | The rules, called a preset. They follow [Conventional Commits](https://www.conventionalcommits.org), and decide the section of each commit. |
+| `conventional-changelog-conventionalcommits` | The rules, called a preset. They follow [Conventional Commits](https://www.conventionalcommits.org), and decide how each commit is written. |
 
 Both are development dependencies, so the people who install `sheet-to-json` do not download them.
 
 You do not have to run it. `npm version` runs the script `version` of `package.json` after it changes the version and before it creates the commit:
 
 ```json
-"version": "conventional-changelog -p conventionalcommits && git add CHANGELOG.md"
+"version": "conventional-changelog -n scripts/changelog.config.mjs && git add CHANGELOG.md"
 ```
 
-- `-p conventionalcommits` chooses the preset.
+- `-n scripts/changelog.config.mjs` chooses the configuration: the preset, with the sections of this project.
 - `git add` includes the file in the commit of the version.
 
 To see the result without writing the file:
 
 ```bash
-pnpm conventional-changelog -p conventionalcommits -u --stdout
+pnpm conventional-changelog -n scripts/changelog.config.mjs -u --stdout
 ```
 
 > Do not use the option `-r 0`. It writes the whole file again from the commits, so the notes written by hand are lost.
@@ -38,10 +38,21 @@ The changelog is made from the first line of each commit since the last version,
 
 | Commit | In the changelog | Version |
 | --- | --- | --- |
-| `fix: ...` | Bug Fixes | `patch` |
-| `feat: ...` | Features | `minor` |
 | `feat!: ...`, with `BREAKING CHANGE: ...` at the end of the message | Breaking changes | `major` |
-| `test: ...`, `ci: ...`, `doc: ...`, `chore: ...` | Not included | — |
+| `feat: ...` | Features | `minor` |
+| `fix: ...` | Bug Fixes | `patch` |
+| `perf: ...` | Performance Improvements | `patch` |
+| `revert: ...` | Reverts | `patch` |
+| `ref: ...` or `refactor: ...` | Code Refactoring | `patch` |
+| `doc: ...` or `docs: ...` | Documentation | `patch` |
+| `test: ...` | Tests | `patch` |
+| `build: ...` | Build System | `patch` |
+| `ci: ...` | Continuous Integration | `patch` |
+| `chore: ...` | Miscellaneous Chores | `patch` |
+| `style: ...` | Styles | `patch` |
+| Any other type, or none | Not included | — |
+
+To leave out a type, or to change the order of the sections, edit `SECTIONS` in `scripts/changelog.config.mjs`.
 
 An example of a breaking change:
 
