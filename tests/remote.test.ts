@@ -100,6 +100,14 @@ describe('Remote files', () => {
         assert.deepEqual(await readAll(`${origin}/old.xls`), await readAll(XLS))
     })
 
+    it('should need an array of mappers only when the file has several sheets', async () => {
+        const mappers = ({ name }: { name: string }) => name
+        assert.equal((await readAll(`${origin}/sample.csv`, { mappers }))[0].row, 'Alice')
+        for (const file of ['two%20sheets.xlsx', 'old.xls']) {
+            await assert.rejects(readAll(`${origin}/${file}`, { mappers }), /The option "mappers" must be an array/)
+        }
+    })
+
     it('should tell the format of a URL without extension, also with a query', async () => {
         assert.deepEqual(await readAll(`${origin}/download?id=5&name=x.csv`), await readAll(XLSX))
     })

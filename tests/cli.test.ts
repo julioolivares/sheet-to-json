@@ -424,6 +424,12 @@ describe('CLI – URL', () => {
 })
 
 describe('CLI – headers', () => {
+    it('should use the names of -h in the first sheet of an Excel file with several', async () => {
+        const { stdout, code } = await run([path.join(FIXTURES, 'mapper-multi-sheet.xlsx'), '-h', 'a,b'])
+        assert.equal(code, 0)
+        assert.equal(stdout, '{"a":1,"b":"Alice"}\n{"sku":"ABC","qty":8}\n')
+    })
+
     it('should use the headers of the row of -r and --header-row', async () => {
         for (const option of ['-r', '--header-row']) {
             const { stdout } = await run([fixture('csv/title-above-table.csv'), option, '3'])
