@@ -9,13 +9,13 @@ type ReaderOptions = {
   path: string
   encoding?: BufferEncoding
   delimiter?: string
-  headers?: string[][]
+  headers?: string[] | string[][]
   headerRow?: number
   includeFirstRow?: boolean
   maxRows?: number
   sheetName?: string
-  mappers?: RowMapper[]
-  filters?: RowFilter[]
+  mappers?: RowMapper | RowMapper[]
+  filters?: RowFilter | RowFilter[]
 }
 
 export type { ReaderOptions }

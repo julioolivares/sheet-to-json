@@ -2,13 +2,6 @@
 
 ### Features
 
-* add changelog for version 2.1.0 with new features and bug fixes ([14bca93](https://github.com/julioolivares/sheet-to-json/commit/14bca9360029be6d1389a500615d035d7bda1e53))
-* read public files from URLs, add headerRow and warn about repeated columns ([d5fd6bd](https://github.com/julioolivares/sheet-to-json/commit/d5fd6bd7609f8b1558b4bd42164bd12bfa3c677c))
-
-## [2.1.0](https://github.com/julioolivares/sheet-to-json/compare/v2.0.0...v2.1.0) (2026-12-31)
-
-### Features
-
 * Read public files from a URL in `path`, also in the CLI: `https://`, `http://`, `s3://`, `gs://`, `ftp://` and `file://`. The format is detected by the content, so the URL does not need an extension.
 * Read tables that do not start in the first row, with the new `headerRow` option or `-r` in the CLI.
 * Emit the new `warning` event when several columns have the same name, because each row keeps only one of their values. Without a listener, Node.js shows the warning in the console.
@@ -23,19 +16,6 @@
 ### Dependencies
 
 * Add `basic-ftp`, which is only loaded to read `ftp://` URLs.
-
-## [2.0.0](https://github.com/julioolivares/sheet-to-json/compare/v1.2.0...v2.0.0) (2026-12-31)
-
-### Features
-
-* add changelog and releasing guide, update package.json for versioning ([cff4351](https://github.com/julioolivares/sheet-to-json/commit/cff435131960dc0b0f339d7b40b607efb10bac95))
-* add filters option to skip rows ([a4f7a76](https://github.com/julioolivares/sheet-to-json/commit/a4f7a76c5374c07f2289549679f5a3767f0dc935))
-* add support for custom CSV delimiters and improve error handling ([15c3554](https://github.com/julioolivares/sheet-to-json/commit/15c35548885cdf8989e37f186b238e6be127f74e))
-* update .prettierignore, enhance README.md, and add release check script ([d622c61](https://github.com/julioolivares/sheet-to-json/commit/d622c6162d20c41e3de4b5625836eebde2bf11eb))
-
-### Bug Fixes
-
-* avoid wrong or duplicated rows and split modules by concern ([4745fb6](https://github.com/julioolivares/sheet-to-json/commit/4745fb64ad6f0d9320e245836c635419df35f34a))
 
 ## [2.0.0](https://github.com/julioolivares/sheet-to-json/compare/v1.2.0...v2.0.0) (2026-12-31)
 

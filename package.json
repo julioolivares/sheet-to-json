@@ -23,7 +23,7 @@
     "build:dev": "rollup -c rollup.config.js --environment NODE_ENV:development",
     "prepublish": "pnpm build",
     "postpublish": "git push --follow-tags",
-    "version": "conventional-changelog -p conventionalcommits && git add CHANGELOG.md",
+    "version": "conventional-changelog -n scripts/changelog.config.mjs && git add CHANGELOG.md",
     "release:check": "node scripts/check-release.mjs"
   },
   "keywords": [
