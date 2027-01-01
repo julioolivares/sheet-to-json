@@ -1,3 +1,21 @@
+## [2.2.0](https://github.com/julioolivares/sheet-to-json/compare/v2.1.0...v2.2.0) (2027-01-01)
+
+### Features
+
+* accept a single function or list of names in filters, mappers and headers ([1fa6b52](https://github.com/julioolivares/sheet-to-json/commit/1fa6b52a9732156d8fbe2b59f531c5fbbcac9f22))
+
+### Documentation
+
+* order the examples by difficulty and add files with several sheets ([56a73ab](https://github.com/julioolivares/sheet-to-json/commit/56a73ab4bfdc290c37879d9aecf446eb043806b5))
+
+### Tests
+
+* cover the options for files with one sheet and with several ([392c95f](https://github.com/julioolivares/sheet-to-json/commit/392c95fc283d5767c74917e02114bb5ef78a0370))
+
+### Miscellaneous Chores
+
+* include every type of commit in the changelog ([06cd7a2](https://github.com/julioolivares/sheet-to-json/commit/06cd7a29b38a503dee925fa8e317d8823645ff7e))
+
 ## [2.1.0](https://github.com/julioolivares/sheet-to-json/compare/v2.0.0...v2.1.0) (2026-12-31)
 
 ### Features
