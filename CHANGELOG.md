@@ -1,3 +1,17 @@
+## [2.3.0](https://github.com/julioolivares/sheet-to-json/compare/v2.2.0...v2.3.0) (2027-01-01)
+
+### Features
+
+* emit an error with the names of the sheets when sheetName does not exist ([37fea93](https://github.com/julioolivares/sheet-to-json/commit/37fea931fa3f3e60899cda770a13230b65d8ddb9))
+
+### Documentation
+
+* give the complete code of every example and add the missing ones ([0022596](https://github.com/julioolivares/sheet-to-json/commit/00225969af48e6c61d5ee7e6321ed3e7c717f769))
+
+### Tests
+
+* measure the coverage without compiling and require 99% ([9f5785c](https://github.com/julioolivares/sheet-to-json/commit/9f5785cc4ba076322678c991a1cf7c4c0dc1c5f0))
+
 ## [2.2.0](https://github.com/julioolivares/sheet-to-json/compare/v2.1.0...v2.2.0) (2027-01-01)
 
 ### Features
