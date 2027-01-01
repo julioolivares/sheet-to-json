@@ -1,4 +1,4 @@
-import { ExcelUtils } from './excel.utils' /* node:coverage disable */
+import { ExcelUtils } from './excel.utils'
 import { sheetToJson } from './readerStream'
 import type { EndEvent, ErrorEvent, RowEvent, WarningEvent } from './Events.interface'
 

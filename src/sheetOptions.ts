@@ -1,10 +1,8 @@
-/* node:coverage disable */
 import type { RowFilter } from './filter.interface'
 import type { RowMapper } from './mapper.interface'
 import type { ReaderOptions } from './readerOptions.interface'
 
 /** What the array of each option has for a sheet. */
-/* node:coverage enable */
 const SHEET_ELEMENTS = {
   headers: 'list of names',
   mappers: 'function',
@@ -23,6 +21,31 @@ interface SheetOptions {
 
 const isHeaderList = (headers: ReaderOptions['headers']): headers is string[] =>
   typeof headers?.[0] === 'string'
+
+/** The names for a message, such as `"Users", "Orders"`. */
+const toQuotedList = (names: string[]): string => names.map((name) => `"${name}"`).join(', ')
+
+/**
+ * The sheets of an Excel file that are read: all of them, or only the one called `sheetName`.
+ * @param sheets - The sheets of the file, in order.
+ * @param sheetName - The name as it is in the file, also the capital letters.
+ * @throws {Error} If no sheet has that name. It says the ones of the file, because it is usually a typing mistake.
+ */
+function selectSheets<Sheet extends { name: string }>(
+  sheets: Sheet[],
+  sheetName?: string
+): Sheet[] {
+  if (!sheetName) return sheets
+
+  const selectedSheets = sheets.filter(({ name }) => name === sheetName)
+  if (selectedSheets.length === 0) {
+    const names = toQuotedList(sheets.map(({ name }) => name))
+    throw new Error(
+      `The Excel file has no sheet "${sheetName}". Its sheets are: ${names || 'none'}.`
+    )
+  }
+  return selectedSheets
+}
 
 /** Gives the same form to the options of the sheets: an array with one element for each sheet, in order. */
 function toSheetOptions({
@@ -55,16 +78,14 @@ function checkSingleSheetOptions(
 ): void {
   if (singleSheetOptions.length === 0 || sheetNames.length <= 1) return
 
-  const names = sheetNames.map((name) => `"${name}"`).join(', ')
   const solutions = singleSheetOptions.map(
     (option) =>
       `The option "${option}" must be an array with one ${SHEET_ELEMENTS[option]} for each sheet, in order.`
   )
   throw new Error(
-    `The Excel file has ${sheetNames.length} sheets: ${names}. ${solutions.join(' ')} To read only one sheet, use the option "sheetName".`
+    `The Excel file has ${sheetNames.length} sheets: ${toQuotedList(sheetNames)}. ${solutions.join(' ')} To read only one sheet, use the option "sheetName".`
   )
 }
 
-/* node:coverage disable */
-export { checkSingleSheetOptions, toSheetOptions }
+export { checkSingleSheetOptions, selectSheets, toSheetOptions }
 export type { SheetOptionName }

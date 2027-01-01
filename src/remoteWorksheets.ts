@@ -79,5 +79,4 @@ async function* readRemoteFile(
   }
 }
 
-/* node:coverage disable */
 export { readRemoteFile }

@@ -1,6 +1,7 @@
 import { readFile } from 'node:fs/promises'
 import type { CellObject, WorkBook, WorkSheet } from '@e965/xlsx'
 import type { CellValue } from './cell.interface'
+import { selectSheets } from './sheetOptions'
 import type { Worksheet, WorksheetRow } from './worksheet.interface'
 
 /** How many rows are emitted before the timers and the I/O of the program get their turn. */
@@ -19,6 +20,12 @@ const ERROR_TEXTS: Record<number, string> = {
 
 /** The library leaves holes in the place of the cells and rows that the file does not have. */
 type SparseCells = (CellObject | undefined)[]
+
+interface XlsSheet {
+  name: string
+  /** A damaged file can name a sheet that it does not have. */
+  content?: WorkSheet
+}
 
 async function loadWorkbook(file: string | Buffer): Promise<WorkBook> {
   // Imported here so that only the programs that read .xls files load the library
@@ -54,8 +61,11 @@ function toRowValues(cells: SparseCells): CellValue[] {
   return values
 }
 
-async function* readRows(sheet: WorkSheet): AsyncGenerator<WorksheetRow[]> {
-  const sheetCells: (SparseCells | undefined)[] = sheet['!data'] ?? []
+async function* readRows({ name, content }: XlsSheet): AsyncGenerator<WorksheetRow[]> {
+  if (!content) throw new Error(`The Excel file is damaged: the sheet "${name}" has no content`)
+
+  // The option `dense` always gives this property
+  const sheetCells = content['!data'] as (SparseCells | undefined)[]
   for (let start = 0; start < sheetCells.length; start += ROWS_PER_GROUP) {
     const end = Math.min(start + ROWS_PER_GROUP, sheetCells.length)
     const rows: WorksheetRow[] = []
@@ -76,14 +86,18 @@ async function* readRows(sheet: WorkSheet): AsyncGenerator<WorksheetRow[]> {
  */
 async function* readXls(file: string | Buffer, sheetName?: string): AsyncGenerator<Worksheet> {
   const workbook = await loadWorkbook(file)
-  const sheetNames = workbook.SheetNames.filter(
-    // Chart sheets have no rows. A damaged file can name a sheet that it does not have, which is an error when it is read
-    (name) => (!sheetName || name === sheetName) && workbook.Sheets[name]?.['!type'] !== 'chart'
-  )
-  for (const name of sheetNames) {
-    yield { name, sheetNames, rows: readRows(workbook.Sheets[name]) }
+  const allSheets: XlsSheet[] = workbook.SheetNames.map((name) => ({
+    name,
+    content: workbook.Sheets[name],
+  }))
+  // Chart sheets have no rows
+  const worksheets = allSheets.filter(({ content }) => content?.['!type'] !== 'chart')
+
+  const selectedSheets = selectSheets(worksheets, sheetName)
+  const sheetNames = selectedSheets.map(({ name }) => name)
+  for (const sheet of selectedSheets) {
+    yield { name: sheet.name, sheetNames, rows: readRows(sheet) }
   }
 }
 
-/* node:coverage disable */
 export { readXls }

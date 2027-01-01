@@ -1,7 +1,5 @@
-/* node:coverage disable */
 import type { Readable } from 'node:stream'
 import type { RichTextRun } from '../cell.interface'
-/* node:coverage enable */
 import { unescapeText } from './cell'
 import { SharedStringTable } from './sharedStringTable'
 import { type Attributes, readXml } from './xml'
@@ -92,5 +90,4 @@ async function readSharedStrings(stream: Readable): Promise<SharedStringTable> {
   return table
 }
 
-/* node:coverage disable */
 export { readSharedStrings }

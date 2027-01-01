@@ -283,5 +283,4 @@ class SheetReader extends EventEmitter {
   }
 }
 
-/* node:coverage disable */
 export { SheetReader }

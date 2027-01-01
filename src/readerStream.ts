@@ -13,12 +13,10 @@ import type { ReaderOptions } from './readerOptions.interface'
  * @param {number} [options.maxRows] - The maximum number of data rows to read. If set, the reader will stop after emitting this many rows.
  * @param {RowMapper | RowMapper[]} [options.mappers] - An optional function that takes a row object and returns a transformed version of that object or, if several sheets are read, an array with one function for each sheet, in order. This allows you to modify the data as it's being read, such as changing property names, filtering out certain properties, or transforming values.
  * @param {RowFilter | RowFilter[]} [options.filters] - An optional function that takes a row object and returns a boolean or, if several sheets are read, an array with one function for each sheet, in order. The row is emitted only if the function returns `true`: with a falsy value it is skipped, and it does not count for `maxRows`. The function receives the original row, before the mapper transforms it.
- * @param {string} [options.sheetName] - An optional sheet name to filter which sheet is read in Excel files. If provided, only rows from the sheet with this name will be emitted.
+ * @param {string} [options.sheetName] - An optional sheet name to filter which sheet is read in Excel files. If provided, only rows from the sheet with this name will be emitted. If no sheet has this name, the reader emits 'error' with the names of the sheets.
  * @returns {SheetReader} A SheetReader instance that emits 'row' events as data is read from the file. The SheetReader instance can be paused and resumed using its pause() and resume() methods, respectively. It emits 'error' before the first row if several sheets are read and `headers`, `mappers` or `filters` is for only one.
  * @throws {Error} Will throw an error if the file path is not provided, if the file does not exist or if the URL is not valid.
  */
-/* node:coverage ignore next */
 const sheetToJson = (options: ReaderOptions): SheetReader => new SheetReader(options)
 
-/* node:coverage disable */
 export { sheetToJson }

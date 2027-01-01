@@ -1,7 +1,5 @@
-/* node:coverage disable */
 import type { CellValue, FormulaValue } from '../cell.interface'
 import type { SharedStringTable } from './sharedStringTable'
-/* node:coverage enable */
 
 const MAX_COLUMNS = 16_384
 const LETTER_A = 65
@@ -70,5 +68,4 @@ function parseCellValue(
   }
 }
 
-/* node:coverage disable */
 export { columnIndexOf, parseCellValue, unescapeText }

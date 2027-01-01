@@ -34,5 +34,4 @@ async function* readExcelFile(filePath: string, sheetName?: string): AsyncGenera
   yield* readWorksheets(filePath, sheetName)
 }
 
-/* node:coverage disable */
 export { isCompoundFile, isZipFile, readExcelFile }
