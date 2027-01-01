@@ -108,6 +108,15 @@ describe('Remote files', () => {
         }
     })
 
+    it('should give an error when no sheet has the name of sheetName', async () => {
+        for (const file of ['two%20sheets.xlsx', 'old.xls']) {
+            await assert.rejects(
+                readAll(`${origin}/${file}`, { sheetName: 'None' }),
+                /The Excel file has no sheet "None"\. Its sheets are: "Año", "Dos"/
+            )
+        }
+    })
+
     it('should tell the format of a URL without extension, also with a query', async () => {
         assert.deepEqual(await readAll(`${origin}/download?id=5&name=x.csv`), await readAll(XLSX))
     })

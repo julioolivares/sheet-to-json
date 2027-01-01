@@ -364,6 +364,10 @@ async function writeXlsFiles(): Promise<void> {
     const unknownValues = encode(workbookOf({ S: [['formula', 'error'], [formula, { t: 'e', v: 99 }]] }), 'biff8')
     unknownValues[unknownValues.indexOf(Buffer.from([3, 0, 0, 0, 0, 0, 0xff, 0xff]))] = 4
     await save('xls/unknown-values.xls', unknownValues)
+    // The position of the content of `Two`, 8 bytes before its name, is outside of the file
+    const sheetWithoutContent = encode(twoSheets, 'biff8')
+    sheetWithoutContent.writeUInt32LE(0xffffff, sheetWithoutContent.indexOf(Buffer.from('Two', 'utf16le')) - 8)
+    await save('xls/sheet-without-content.xls', sheetWithoutContent)
     const whole = await readFile(LIBREOFFICE_XLS)
     for (const percent of [10, 50, 90]) {
         await save(`xls/cut-at-${percent}-percent.xls`, whole.subarray(0, (whole.length * percent) / 100))
